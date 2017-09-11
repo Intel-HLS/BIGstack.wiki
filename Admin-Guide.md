@@ -1,1 +1,1 @@
-[Admin Guide](files/BIGstack_AdminGuide_v1.3.pdf)
+[Admin Guide](files/BIGstack_AdminGuide_v1.3.pdf "Admin Guide")
