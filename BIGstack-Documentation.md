@@ -23,7 +23,7 @@
 <p>Admin Guide</p>
 </td>
 <td width="74">
-<p>2</p>
+<p>2.0</p>
 </td>
 <td width="85">
 <p><u><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Documentation/files/BIGstack_AdminGuide_v2.0.pdf">Admin Guide v2.0</a></u></p>
@@ -40,7 +40,7 @@
 <p>User Guide</p>
 </td>
 <td width="74">
-<p>2</p>
+<p>2.0</p>
 </td>
 <td width="85">
 <p><u><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Documentation/files/BIGstack_UserGuide_v2.0.pdf">User Guide v2.0</a></u></p>
