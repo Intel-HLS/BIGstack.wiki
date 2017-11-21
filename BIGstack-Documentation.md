@@ -26,7 +26,7 @@
 <p>2.0</p>
 </td>
 <td width="85">
-<p><u><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Documentation/files/BIGstack_AdminGuide_v2.0.pdf">Admin Guide v2.0</a></u></p>
+<p><u><a href="files/BIGstack_AdminGuide_v2.0.pdf">Admin Guide v2.0</a></u></p>
 </td>
 <td width="400">
 <p><ul><li>Support for latest Intel Hardware, Intel SSDs and FPGA</li><li>Added FPGA deployment information</li><li>Cluster mode types added</li><li>SLURM information added, Cromwell section modified</li><li>Troubleshooting expanded and updated</li><li>Miscellaneous other fixes</li></ul></p>
@@ -43,7 +43,7 @@
 <p>2.0</p>
 </td>
 <td width="85">
-<p><u><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Documentation/files/BIGstack_UserGuide_v2.0.pdf">User Guide v2.0</a></u></p>
+<p><u><a href="files/BIGstack_UserGuide_v2.0.pdf">User Guide v2.0</a></u></p>
 </td>
 <td width="400">
 <p><ul><li>Support for Hybrid Best Practices Workflow</li><li>Cluster mode types added</li><li>Workflow Section Updated</li><li>Tutorial Section Updated</li><li>Troubleshooting expanded and updated</li><li>Miscellaneous other fixes</li></ul></p>
