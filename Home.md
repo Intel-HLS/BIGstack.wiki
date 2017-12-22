@@ -23,7 +23,7 @@ The current release is [BIGstack2.0](https://github.com/Intel-HLS/BIGstack/wiki/
 </tr>
 <tr>
 <td width="68">
-<p>Admin Guide</p>
+<p><u><a href="files/BIGstack_AdminGuide_v2.1.pdf">Admin Guide v2.0</a></u></p>
 </td>
 <td width="74">
 <p>2.0</p>
@@ -32,12 +32,12 @@ The current release is [BIGstack2.0](https://github.com/Intel-HLS/BIGstack/wiki/
 <p><ul><li>Support for latest Intel Hardware, Intel SSDs and FPGA</li><li>Added FPGA deployment information</li><li>Cluster mode types added</li><li>SLURM information added, Cromwell section modified</li><li>Troubleshooting expanded and updated</li><li>Miscellaneous other fixes</li></ul></p>
 </td>
 <td width="400">
-<p>The Administrator Guide describes installing and configuring BIGstack on the latest Intel Hardware, running a smoke test to ensure the system is performing as expected, performing common administrative tasks, and troubleshooting.</p>
+<p>The Administrator Guide describes installing and configuring BIGstack Basic Cluster Mode on the latest Intel Hardware, running a smoke test to ensure the system is performing as expected, performing common administrative tasks, and troubleshooting.</p>
 </td>
 </tr>
 <tr>
 <td width="68">
-<p>User Guide</p>
+<p><u><a href="files/BIGstack_UserGuide_v2.1.pdf">User Guide v2.0</a></u></p>
 </td>
 <td width="74">
 <p>2.0</p>
@@ -46,7 +46,7 @@ The current release is [BIGstack2.0](https://github.com/Intel-HLS/BIGstack/wiki/
 <p><ul><li>Support for Hybrid Best Practices Workflow</li><li>Cluster mode types added</li><li>Workflow Section Updated</li><li>Tutorial Section Updated</li><li>Troubleshooting expanded and updated</li><li>Miscellaneous other fixes</li></ul></p>
 </td>
 <td width="400">
-<p>The User Guide describes the architecture of BIGstack, how to use BIGstack with Broad's Best Practices workflows to analyze datasets, and troubleshooting suggestions.</p>
+<p>The User Guide describes the architecture of BIGstack Basic Cluster Mode, how to use BIGstack with Broad's Best Practices workflows to analyze datasets, and troubleshooting suggestions.</p>
 </td>
 </tr>
 </tbody>
