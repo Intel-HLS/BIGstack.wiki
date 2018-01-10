@@ -208,7 +208,7 @@ In cluster mode, Docker must be installed and configured on the application node
 To install and configure Docker, follow these steps:
 1. If necessary, run this command to install yum-utils: `yum install -y yum-utils device-mapper-persistent-data lvm2`
 1. Run these commands: 
-    1. `https://download.docker.com/linux/centos/docker-ce.repo` \
+    1. `yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo` \
     This sets up a Docker installation for yum. 
     1. `yum install docker-ce` 
     1. `systemctl start docker` 
