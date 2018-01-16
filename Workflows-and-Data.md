@@ -311,6 +311,8 @@ To use your own datasets, you need access to the datasets’ location and the pa
 </tbody>
 </table>
 
+**NOTE:** For the Interval file hg_38_wgs_scattered_calling_intervals.txt, replace all occurences of `gs://` with the path to where you downloaded the additional 50 scatter files. 
+
 ## Tools
 Broad-Intel Genomics Stack (BIGstack) makes use of several tools to analyze data. These tools are described below. BIGstack can also make use of other tools, if you have access to them and update your workflows accordingly.
  
