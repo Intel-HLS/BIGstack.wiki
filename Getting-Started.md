@@ -53,6 +53,10 @@ To submit, monitor, and receive output from these workflows, follow these steps:
 1. **Run the 20k Single Sample workflow** \
    You can submit the workflow to the Cromwell workflow engine using this script: `step04_Cromwell_Run_20k_Single_Sample_Workflow.sh`. 
 
+   Before running this step, ensure that: 
+   1. You have changed all references to `gs://` in file the [JSON file](https://github.com/Intel-HLS/BIGstack/blob/master/20k_Tutorial/SingleSample20k.json#L15) to point to where the scatter interval files were downloaded e.g., `/cluster_share/data/RefArch_Broad_data`. 
+   1. Ensure https://github.com/Intel-HLS/BIGstack/blob/master/20k_Tutorial/SingleSample20k.wdl#L553 points to the path where the input files for this test datasets were downloaded to. 
+
    After running this script, the HTTP response and workflow submission information are written to `20k_submission_response.txt` in your home directory. Additionally, the workflow identifier (for example: `"id": "6ec0643c-1ea1-42bf-b60c-507cd1e3e96c"`), is written to the file `20k_WF_ID.txt`, which is used by the next couple of steps.
 
 1. **Monitoring the 20k Single Sample Workflow** \
