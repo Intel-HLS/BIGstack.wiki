@@ -631,7 +631,6 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
     1. Add a variable `String? require_fpga` to the runtime-attributes section. 
     1. Add the following code to the `submit = """` and `submit-docker = """` sections before their respective `chmod 755 ${script}` lines:
        ```
-        scala
        REQ_FPGA_STRING="${nativeSpecs}"
           if [ "${require_fpga}" == "yes" ]; then
              REQ_FPGA_STRING="TARGET.HasFPGA == 1"
@@ -642,6 +641,8 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
           fi
        ```   
        **Note**: The paths mentioned in the `ENV_FPGA_STRING` might be different for your environment.
+1. Modify requirements=${nativeSpecs} to requirements=${REQ_FPGA_STRING}
+1. Add a line environment=${ENV_FPGA_STRING} below requirements.
 1. Restart Cromwell by killing any existing service, and following the instructions in Step 9.iii in [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#cromwell). 
 1. Submit the smoke test workflow
     1. Create a file named `host_pairhmm.wdl` with the following content:
