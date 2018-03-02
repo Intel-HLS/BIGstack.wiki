@@ -641,8 +641,8 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
           fi
        ```   
        **Note**: The paths mentioned in the `ENV_FPGA_STRING` might be different for your environment.
-1. Modify requirements=${nativeSpecs} to requirements=${REQ_FPGA_STRING}
-1. Add a line environment=${ENV_FPGA_STRING} below requirements.
+    1. Modify `requirements=${nativeSpecs}` to `requirements=${REQ_FPGA_STRING}` in both `submit = """` and `submit-docker = """` sections
+    1. Add a line `environment=${ENV_FPGA_STRING}` below requirements in both `submit = """` and `submit-docker = """` sections.
 1. Restart Cromwell by killing any existing service, and following the instructions in Step 9.iii in [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#cromwell). 
 1. Submit the smoke test workflow
     1. Create a file named `host_pairhmm.wdl` with the following content:
