@@ -128,8 +128,8 @@ The BIGstack Single Node Server is ideal for use with the cluster mode basic set
 
 ## BIGstack Multi-Server Racks
 There are two multi-server reference racks provided by Intel for use with BIGstack: 
-* S small flexible (8-node) rack
-* S high flexible (24-node) rack
+* small flexible (8-node) rack
+* high flexible (24-node) rack
 
 The architecture of these racks is described below. 
 
