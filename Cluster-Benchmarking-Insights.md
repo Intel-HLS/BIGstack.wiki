@@ -15,7 +15,7 @@
 
 * **Reserve memory for non-compute tasks** \
       Currently, 8GiB seems to be working for us - lower values could possibly work (but untested) \
-      Open `/etc/condor/config.d/compute` and add `'RESERVED_MEMORY=8192'`
+      Open `/etc/condor/config.d/compute` and add `RESERVED_MEMORY=8192`
 
 * **Lustre** \
       Disable sync calls in the Cromwell scripts \
