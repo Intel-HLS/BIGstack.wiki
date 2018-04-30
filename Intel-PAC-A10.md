@@ -1,16 +1,25 @@
-*  These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
-*  We noticed the server will spontaneously reboot when updating the firmware or flashing the blue bits, if the card is visible to the OS (Try: `lspci -d 8086:09c4`)
-     * To deal with this issue, we "disable" the card from the OS point of view by flashing the blue bits and letting the server spontaneously reboot. After the reboot, the card should not be visible to lspci.
+# Installing the Intel PAC A10 card
 
-The following instructions assumes you have a shared file system setup at `/cluster_share` and the file system paths are relative to that. 
+These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
 
-** QUESTION FOR ERNESTO _ WHERE DO WE SUGGEST USERS DOWNLOAD THESE FROM? **
-1. Install the AOCL SDK. Change into the following directory: `/cluster_share/tools/dcp_rc_fpga/AOCL-pro-17.0.0.290-linux/`. Run the `setup_pro` script as root. When prompted for installation directory, I recommend we `/tools/altera_pro/17.0.0.290`, to be consistent with all of installations. For all other prompts we used the defaults (except for the final two questions about creating desktop shortcuts and launching Quartus – Feel free to choose **NO** to both of those).
-1. Install the DCP RC BSP. Copy the BSP directory into the correct location. Copy `/cluster_share/tools/dcp_rc_fpga/dcp_1_0_prc/` to `/tools/altera_pro/dcp_1_0_prc/`
-1. `cp /cluster_share/tools/dcp_rc_fpga/dcp.sh /tools/altera_pro/17.0.0.290/dcp.sh`
-1. `cp /cluster_share/tools/dcp_rc_fpga/setup.sh /tools/altera_pro/17.0.0.290/setup.sh`
-1. Install BW2TK. I put the RPM package in `/cluster_share/tools/dcp_rc_fpga/bw2tk-2017.5.el7.x86_64.rpm`. Install along with dependencies using `yum localinstall /cluster_share/tools/dcp_rc_fpga/bw2tk-2017.5.el7.x86_64.rpm`
+## Pre-requisites
+Choose a work directory, e.g., `/tools/work`, where we will put all installation files, etc. From this point, we will refer to this directory as `/tools/work`. 
 
+1. **Install the AOCL SDK**. Download the Intel FPGA AOCL SDK from [here](http://dl.altera.com/opencl/?edition=pro). Make sure to select version 17.0. Put the downloaded file in `/tools/work`, unpack it and run the `setup_pro` script contained inside it. When prompted for installation directory, we recommend we `/tools/altera_pro/17.0.0.290`, which we will assume for the remainder of this document. For all other prompts we used the defaults (except for the final two questions about creating desktop shortcuts and launching Quartus – Feel free to choose **NO** to both of those).
+2. **Install the DCP RC BSP**. Please obtain a copy of the Intel PAC A10 BSP from Intel, and place it in `/tools/work`. Once there, copy it to `/tools/altera_pro/dcp_1_0_prc`
+3. Obtain convenience scripts from Intel and place them in `/tools/work`. Use the following commands:
+```
+cp /tools/work/dcp.sh /tools/altera_pro/17.0.0.290/dcp.sh
+cp /tools/work/setup.sh /tools/altera_pro/17.0.0.290/setup.sh
+```
+4. **Install BW2TK**. Obtain BW2TK RPM package from [this site](https://developer.bittware.com/software/release/bwtk-2017.5/linux/bw2tk-2017.5.el7.x86_64.rpm) and place it in `/tools/work`. Install along with dependencies using
+```
+yum localinstall /tools/work/bw2tk-2017.5.el7.x86_64.rpm
+```
+Reboot the machine.
+
+## Installation steps
+Once the above is ready, use the following instructions.
 
 **Setup the USB blaster**
 ```
@@ -25,13 +34,6 @@ cd /tools/altera_pro/dcp_1_0_beta/hw/blue_bits
 quartus_pgm -m JTAG -o "pvbi;dcp_1_0.jic"
 ```
 The server will spontaneously reboot during the flashing process.
-
-**Install bw2tk**
-```
-sudo yum localinstall -y /tools/altera_pro/bw2tk/bw2tk-2017.5.el7.x86_64.rpm
-```
-Downloaded from: [https://developer.bittware.com/software/release/bwtk-2017.5/linux/bw2tk-2017.5.el7.x86_64.rpm](https://developer.bittware.com/software/release/bwtk-2017.5/linux/bw2tk-2017.5.el7.x86_64.rpm)
-Reboot the machine at this time. (otherwise seeing "Segmentation fault" when running bwconfig without sudo).
 
 **Map device in bw2tk**
 
@@ -58,6 +60,8 @@ quartus_pgm -m JTAG -o "pvbi;dcp_1_0.jic"
 
 **Power cycle the server**
 
+*Note: A reboot is **NOT** sufficient. Please do a full power cycle.*
+
 **Install FPGA driver and OPAE software**
 ```
 source /tools/altera_pro/17.0.0.290/dcp.sh
@@ -76,58 +80,36 @@ $DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
 sudo reboot
 ```
 
-**After every reboot**
-```
-source /tools/altera_pro/17.0.0.290/dcp.sh
-$DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
-```
-
 **Test OpenCL**
 ```
 source /tools/altera_pro/fpga-env 17.0.0.290/dcp.sh
+$DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
 cd $DCP_LOC/opencl
 aocl program acl0 ./hello_world.aocx
 aocl diagnose acl0
 ```
 
+# Installing the PairHMM FPGA driver
 
-** QUESTION TO ERNESTO _ WHERE ARE THESE FILES **
-
-As a pre-requisite, you must install the AOCL RTE package, whose RPM is: `/cluster_share/tools/dcp_rc_fpga/aocl-rte-17.0.0-1.x86_64.rpm`. Simply install the RPM using
-```
-rpm -ivh aocl-rte-XXX.rpm
-```
-
-The instructions above also ask you to put the BSP directory in a specific location. The directory you must copy is /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp, i.e.,
-
-cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
-
-Finally, do NOT download the RPM from the Intel Download Center, as instructed by the Wiki, since that is for a different version of the BSP. Please find the PairHMM RPM file to install in /cluster_share/tools/dcp_rc_fpga/.
+In this section we will install the PairHMM FPGA driver package and its pre-requisites.
 
 ## Pre-requisites
-Before proceeding, you must [install the AOCL runtime environment](https://github.com/Intel-HLS/GKL-FPGA/wiki/FPGA-Board-Setup-Guide). 
 
-More specifically:
-
-1. The `aocl-rte` RPM package must be installed in `/opt/altera/aocl-rte/`.
-2. The FPGA Board BSP must be installed in `/opt/altera/aocl-rte/board/`.
-
-| FPGA Card | BSP Location |
-|-----------|--------------|
-| Intel PAC A10 | `/opt/altera/aocl-rte/board/pac_a10` |
-| Nallatech 385a | `/opt/altera/aocl-rte/board/nalla_pcie` |
-
-## Download the Intel FPGA PairHMM RPM package
-
-Contact your local Intel support team to receive the Intel FPGA PairHMM RPM file. The RPM file will be available at https://downloadcenter.intel.com in the future.
+1. Install the AOCL RTE package, which can be [obtained here](http://dl.altera.com/opencl/?edition=pro). Simply install the RPM using
+```
+rpm -ivh /tools/work/aocl-rte-XXX.rpm
+```
+2. Copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+```
+cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
+```
 
 ## Install the Intel FPGA PairHMM RPM package
 
-Run the following command to install Intel FPGA PairHMM package:
+Obtain the Intel FPGA PairHMM driver package from Intel. Run the following command to install Intel FPGA PairHMM package:
 ```
 rpm -ivh /cluster_share/tools/dcp_rc_fpga/intel-fpga-pairhmm-pac_a10-1.1.3-1.x86_64.rpm
 ```
-where, for example, `<board>` would be `nalla_pcie` for the Nallatech 385A board.
 This command will install the Intel FPGA PairHMM collateral in `/opt/intel/fpga/pairhmm`, create environment scripts in `/etc/profile.d/`, and configure and start the Intel FPGA PairHMM driver systemd service.
 
 Next, any user that will access the FPGA PairHMM driver must be in the `fpga` group. To add a user (e.g., `someuser`) to the group, run the following command:
