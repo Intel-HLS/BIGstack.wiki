@@ -434,139 +434,121 @@ Once you have installed all the components necessary for your BIGstack configura
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
 
-## BIGstack Accelerated Setup With Intel Arria 10 FPGA PCIe Card
+## BIGstack Accelerated Setup With FPGA
 This section provides details for an administrator to setup custom hardware (like FPGA) as part of BIGstack and allow users to accelerate part of their workflows.
 
-### Software Installation
-This section covers all required software tools for use with an Intel Arria FPGA PCle card: Intel Quartus Prime Pro and the Intel FPGA RTE for OpenCL. Quartus Prime Pro is necessary for reprogramming the hardware configuration of the board, and the FPGA RTE allows OpenCL applications to run on the board.
+BIGstack currently supports Intel PAC A10 card, Nallatech 385A and Inspur F10A. This page has been updated to support the latest Intel PAC A10. If you need support for installing and setting up Nallatech/Inspur cards, please go [here](https://github.com/Intel-HLS/BIGstack/wiki/Installation-Support-for-Nallatech-385A-and-Inspur-F10A-FPGA-cards). 
 
-**Note**: A BASH-based terminal is required because a particular setup script is only compatible with that shell.
+### Installing the Intel PAC A10 card
 
-#### Intel Quartus Prime Pro
-**Note**: If you already have Quartus Prime Pro installed on your host PC, please disregard this part of the guide.
+These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
 
-Quartus Prime Pro is a fully featured design suite for working with Intel FPGAs. In this guide, however, it is only used as an aid to load hardware images onto accelerator boards.
+### Pre-requisites
+Choose a work directory, e.g., `/tools/work`, where we will put all installation files, etc. From this point, we will refer to this directory as `/tools/work`. 
 
-To install Quartus Prime Pro, follow these steps:
-1. If you don't already have a myAltera account, go to <https://www.altera.com/myaltera> and create one.
-1. Locate your Quartus tools license activation code. This code may have come bundled with your custom accelerator board or directly from Intel PSG.
-1. Log on to the Self Service Licensing Center at <http://www.altera.com/license> using your myAltera account.
-1. If you don't see Quartus listed, click the _Don't see your Products? Find it with your License Activation Code_ link.
-1. Enter the license activation code you retrieved in step 2.
-1. Select all available entries and click _Activate Selected Products_.
-1. Follow the activation process to obtain your license file.
-1. Go to the Intel FPGA Download Center at <http://dl.altera.com>.
-1. Click the _Design Software_ menu option and then click _Quartus Prime Pro Edition_.
-1. Make sure the Linux OS option is selected. If you are using the Nallatech 385A board, choose the 16.1 release. If you are using the Inspur F10A board, choose the 17.0 release.
-1. Open the _Quick Start Guide document_ listed under _Download and install instructions_.
-1. Follow the instructions under section 1.2 of the document to install the software package on your host PC.
-1. Open Quartus Prime Pro verify that version 16.1.2 build 203 is being used. If not, then go back to the download page and get all missing updates.
+1. **Install the AOCL SDK**. \
+Download the Intel FPGA AOCL SDK from [here](http://dl.altera.com/opencl/?edition=pro). Make sure to select version 17.0. Put the downloaded file in `/tools/work`, unpack it and run the `setup_pro` script contained inside it. When prompted for the installation directory, we recommend providing `/tools/altera_pro/17.0.0.290`, which we will assume for the remainder of this document. For all other prompts, we used the defaults (except for the final two questions about creating desktop shortcuts and launching Quartus – Feel free to choose **NO** to both of those).
+1. **Install the DCP RC BSP**. \
+Please obtain a copy of the Intel PAC A10 BSP from Intel, and place it in `/tools/work`. Once there, copy it to `/tools/altera_pro/dcp_1_0_prc`
+1. Obtain convenience scripts from Intel and place them in `/tools/work`. Use the following commands:
+   ```
+   cp /tools/work/dcp.sh /tools/altera_pro/17.0.0.290/dcp.sh
+   cp /tools/work/setup.sh /tools/altera_pro/17.0.0.290/setup.sh
+   ```
+1. **Install BW2TK**. \
+Obtain BW2TK RPM package from [this site](https://developer.bittware.com/software/release/bwtk-2017.5/linux/bw2tk-2017.5.el7.x86_64.rpm) and place it in `/tools/work`. Install along with dependencies using
+   ```
+   yum localinstall /tools/work/bw2tk-2017.5.el7.x86_64.rpm
+   ```
+1. Reboot the machine.
 
-#### Intel FPGA Runtime Environment for OpenCL
-The Intel FPGA Runtime Environment (RTE) is a subset of the Intel FPGA SDK (Software Development Kit) for OpenCL. Like Quartus Prime Pro, it is a pre-requisite for using a custom accelerator board.
+### Installation steps
+Once the above is ready, use the following instructions.
 
-**Note**: If you need to develop and compile OpenCL kernels, then the Intel FPGA SDK must be installed. See <https://www.altera.com/opencl> for more details. Additionally, the RTE and the SDK should not be installed on the same host PC.
+**Setup the USB blaster**
+```
+sudo sh -c 'echo -e ATTR{idVendor}==\"09fb\", ATTR{idProduct}==\"6010\", MODE=\"666\"\\nATTR{idVendor}==\"09fb\", ATTR{idProduct}==\"6810\", MODE=\"666\" > /etc/udev/rules.d/90-usbblaster.rules'
+sudo udevadm trigger
+```
 
-**Download**\
-To download the RTE installer onto your host PC, follow these steps:
-1. Go to the Intel FPGA Download Center at <http://dl.altera.com>.
-1. Click the _Design Software_ menu option and then click _Intel FPGA SDK for OpenCL_.
-1. Make sure the release version is set to 16.1 if you are using the Nallatech 385A or 17.0 if you are using the Inspur F10A.
-1. Select _Direct Download_ as the download method.
-1. Select _RTE_ and click the _Download_ button next to _Intel FPGA Runtime Environment for OpenCL Linux x86-64 RPM_.
-1. Save the file onto your host PC.
+**Disable the PAC by flashing the blue bits**
+```
+source /tools/altera_pro/17.0.0.290/dcp.sh
+cd /tools/altera_pro/dcp_1_0_beta/hw/blue_bits
+quartus_pgm -m JTAG -o "pvbi;dcp_1_0.jic"
+```
+The server will spontaneously reboot during the flashing process.
 
-**Configuration**\
-To install the RTE onto your host PC, follow these steps:
-1. Ensure that you have sudo or root privileges on the host PC.
-1. Open a terminal window in your Linux OS environment.
-1. Run the following command  to install the Linux OS kernel source: `sudo yum install kernel-devel`
-1. Run the following command to install the Linux OS kernel headers: `sudo yum install kernel-headers --disableexcludes=all`
-1. Go to the directory containing the RTE installer.
-1. Run the following command to install the RTE: `sudo rpm -ivh aocl-rte-<version>.x86_64.rpm`
-The RTE installs in the default location (e.g. `/opt/altera/aocl-rte`).
+**Map device in bw2tk**
 
-**Verification**\
-The version utility command can be used to verify that the OpenCL software version matches what was selected during the download phase.
-* From your terminal prompt, run the following utility command: `aocl version`
-For a successful installation, you should see output similar to what's shown below:
-    ```
-    aocl <version>.<build> (Intel(R) FPGA Runtime Environment for OpenCL(TM), Version <version> Build <build>, Copyright (C) <year>
-    Corporation)
-    ```
-* If the installation was unsuccessful, trying running the steps in the configuration section again.
+The first step below might fail with `Error - 'remove' failed: Item not found` - OK to proceed at this point.
+```
+bwconfig --remove=0
+bwconfig --scan=usb
+bwconfig --add=usb --result=0
+bwconfig --list
+```
 
-### Hardware Installation
-This section provides installation instructions for two custom accelerated boards: the Nallatech 385A and the Inspur F10A. This procedure assumes that you have the BSP files that match the board you're using. If not, you need to contact Nallatech or Inspur to obtain the correct BSP. Additionally, the full directory path of the `board.env.xml` BSP file is referred to as `BSP_LOC` from this point onwards. For example, if the `board.env.xm`l is in `/go/to/bsp` then `BSP_LOC` is `/go/to/bsp`.
+**Update the firmware**
+```
+cd /tools/altera_pro/dcp_1_0_prc
+bwmonitor --dev=0 --type=bmc --write=1 --file=a10sa4-26815-fw.hex
+```
 
-**Note**: The remainder of this section assumes you are using the `/etc/profile.d/aocl.sh` file to store board-specific environment variables and commands. If you wish to only allow the current user board access, then use `~/.bashrc` instead.
+**Flash the blue bits**
+```
+source /tools/altera_pro/17.0.0.290/dcp.sh
+cd $DCP_LOC/hw/blue_bits
+quartus_pgm -m JTAG -o "pvbi;dcp_1_0.jic"
+```
 
-#### Nallatech 385A
-**Note**: It is critical that the Nallatech BSP release being used is compatible with Quartus Prime Pro 16.1.2 build 203. Otherwise, you might encounter problems when performing the steps described below.
+**Power cycle the server**
 
-1. Ensure that the host PC is turned off.
-1. Plug the 385A into one of your host PC's PCIe 3.0 x8 slots.
-1. Find the JTAG to USB cable and connect the JTAG side to the connector located on the board.
-1. Connect the USB side to the an available port on the host PC.
-1. Turn on the host PC.
-1. Open a terminal window and run the following commands:
-    1. `export AOCL_BOARD_PACKAGE_ROOT="BSP_LOC"`
-    1. `source $ALTERAOCLSDKROOT/init_opencl.sh`
-    1. `aocl install`
-    1. `sudo cp BSP_LOC/nalla_pcie.acd /opt/Altera/OpenCL/Boards`
-    1. `sudo cp ${ALTERAOCLSDKROOT}/Altera.icd /etc/OpenCL/vendors`
-1. Go to the `BSP_LOC/hardware/p385a_sch_ax115` directory.
-1. Run this command: `perl flash_recovery.pl base.aocx`
-1. After the flash programming completes, perform a full power cycle on the host PC so that the new image can load from flash into the FPGA. Please note that this is not a regular reboot of the machine; a proper shutdown and reboot is required.
+*Note: A reboot is **NOT** sufficient. Please do a full power cycle.*
 
-#### Inspur F10A
-**Note**: It is critical that the Inspur BSP release being used is compatible with Quartus Prime Pro 17.0.2 build 297. Otherwise, you might encounter problems when performing the steps described below. Also, there is a set of additional files that are required. The instructions below assume these files are in a directory referred to as `AUX_LOC`.
+**Install FPGA driver and OPAE software**
+```
+source /tools/altera_pro/17.0.0.290/dcp.sh
+cd $DCP_LOC/sw
+sudo yum install -y opae-intel-fpga-drv-0.13.1.x86_64.rpm
+sudo yum install -y opae-0.13.1-1.x86_64-libs.rpm
+sudo yum install -y opae-0.13.1-1.x86_64-devel.rpm
+sudo yum install -y opae-0.13.1-1.x86_64-tools.rpm
+sudo ldconfig
+```
 
-1. Ensure the host PC is turned off.
-1. Plug the F10A into one of your host PC's PCIe 3.0 x8 slots.
-1. Find the USB ByteBlaster II cable and connect the JTAG side to the connector located on the board.
-1. Connect the USB side to an available port on the host PC.
-1. Turn on the host PC.
-1. Add the following lines to your `/etc/profile.d/aocl.sh` file:
-    ```
-    export AOCL_BOARD_PACKAGE_ROOT="BSP_LOC"
-    source $ALTERAOCLSDKROOT/init_opencl.sh
-    ```
-1. Log out of the current OS session and log back in with the same user so that changes to the environment take effect.
-1. Open a terminal window and run this command to install the driver: `aocl install`
-1. Go to the `AUX_LOC` directory.
-1. Run this command to convert base.sof to base.jic: `quartus_cpf -c conv_base.cof`
-1. Run this command: `quartus_pgm -c 1 -m jtag -o "P;AS_SFL.sof@2"`
-1. Run this command to set the JTAG clock frequency: `jtagconfig --setparam 1 JtagClock 6M`
-1. Run this command: `quartus_pgm -c 1 -m jtag -o "PVB;base.jic@2"`
-1. After the flash programming completes, perform a full power cycle on the host PC so that the new image can load from flash into the FPGA. Please note that this is not a regular reboot of the machine; a proper shutdown and boot up is required.
+**One time config and reboot**
+```
+source /tools/altera_pro/17.0.0.290/dcp.sh
+$DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
+sudo reboot
+```
 
-#### Verification
-From your terminal prompt, run the following command: `aocl diagnose`
+**Test OpenCL**
+```
+source /tools/altera_pro/fpga-env 17.0.0.290/dcp.sh
+$DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
+cd $DCP_LOC/opencl
+aocl program acl0 ./hello_world.aocx
+aocl diagnose acl0
+```
 
-This gives you a list of installed devices on your machine. The output below is an approximation of what appears on your screen:
+### Installing the PairHMM FPGA driver
 
-    aocl diagnose: Running diagnostic from ALTERAOCLSDKROOT/board/<board_name>/<platform>/libexec
-    Verified that the kernel mode driver is installed on the host machine.
-    Using board package from vendor: <board_vendor_name>
-    Querying information for all supported devices that are installed on the host machine ...
-    device_name Status Information
-    acl0 Passed <descriptive_board_name>
-    PCIe dev_id = <device_ID>, bus:slot.func = 02:00.00,
-    at Gen 3 with 8 lanes.
-    FPGA temperature=43.0 degrees C.
-    acl1 Passed <descriptive_board_name>
-    PCIe dev_id = <device_ID>, bus:slot.func = 03:00.00,
-    at Gen 3 with 8 lanes.
-    FPGA temperature = 35.0 degrees C.
-    Found 2 active device(s) installed on the host machine, to perform a full diagnostic on a specific device, please run
-    aocl diagnose
-    <device_name>
-    DIAGNOSTIC_PASSED
+In this section, we will install the PairHMM FPGA driver package and its pre-requisites.
 
-Assuming your board shows `device acl0`, this verifies the PCIe BSP and hardware: `aocl diagnose acl0`
+## Pre-requisites
 
-### FPGA PairHMM Driver
+1. Install the AOCL RTE package, which can be [obtained here](http://dl.altera.com/opencl/?edition=pro). Choose release version 17.0, and select the `Intel FPGA Runtime Environment for OpenCL Linux x86-64 RPM` file to download. Simply install the RPM using
+   ```
+   rpm -ivh /tools/work/aocl-rte-XXX.rpm
+   ```
+1. For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+   ```
+   cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
+   ```
+
+#### FPGA PairHMM Driver
 Each HaplotypeCaller within a GATK instance calls PairHMM on batches of reads and haps via the GKL interface `shacc::calculate()`. This interface is implemented in the PairHMM Shared Accelerator (SHACC) client in the `gkl_pairhmm_shacc` library. The client writes the batch data to the shared memory, and alerts the PairHMM SHACC driver (which is a separate process) when there is data available. The driver then reads the data, and calls the OpenCL PairHMM FPGA kernel, contained in the bit stream file `pairhmm.aocx`, to perform the actual computation on the FPGA chip. Upon completion, the driver alerts the client, which reads the results from the shared memory and sends them back to the GKL process that made the original call.
 
 <p align="center">
@@ -574,44 +556,77 @@ Each HaplotypeCaller within a GATK instance calls PairHMM on batches of reads an
   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_FPGAPairHMMDriver.png">
 </p>
 
-### Smoke Test
-Before proceeding, you must install the AOCL runtime environment. More specifically, the `aocl-rte` RPM package must be installed in the system.
+### Install the Intel FPGA PairHMM RPM package
 
-To confirm your installation was successful, follow these steps:  
-1. **Download the Intel FPGA PairHMM RPM package**\
-Contact your local Intel support team to receive the Intel FPGA PairHMM RPM file. The RPM file will be available at <https://downloadcenter.intel.com> in the future.
-1. **Install the Intel FPGA PairHMM RPM package**\
-Run the following command to install Intel FPGA PairHMM package: `sudo rpm -ivh intel-fpga-pairhmm-<board>-<version>.x86_64.rpm` \
-Where, for example, `<board>` would be nalla_pcie for the Nallatech 385A board. \
-This command installs the Intel FPGA PairHMM collateral in `/opt/intel/fpga/pairhmm`, creates environment scripts in `/etc/profile.d`, and configure and start the Intel FPGA PairHMM driver systemd service.
-1. **Test the Intel FPGA PairHMM installation**\
-When testing the installation for the first time, start a new bash shell to ensure the environment is setup correctly. To test the installation, follow these steps:
-    1. Check the status of the Intel FPGA PairHMM driver service: `systemctl status intel-pairhmm-driver`
-      Example output: `intel-pairhmm-driver.service - FPGA PairHMM driver service`
-          ```
-          Loaded: loaded (/etc/systemd/system/intel-pairhmm-driver.service; enabled; vendor preset: disabled)
-          Active: active (running) since Thu 2017-10-26 11:15:01 EDT; 39min ago
-          Main PID: 102505 (bash)
-          CGroup: /system.slice/intel-pairhmm-driver.service
-          |-- bash /opt/intel/fpga/pairhmm/nallatech-385a/private/run_driver
-          |-- /opt/intel/fpga/pairhmm/nallatech-385a/private/pairhmm_driver
-          ```
-    1. Run the Intel FPGA PairHMM standalone test `${INTEL_FPGA_PAIRHMM_ROOT}/run_test` 
-      Example output:
-         ```
-          [INFO] Reading test data from stdin
-          [INFO] Batch 0
-          [INFO] FPGA_PAIRHMM_MIN_BATCH = 0
-          [INFO] FPGA BATCH PERFORMANCE 4586106 CELLS : 3.8609 GCUPS
-          [INFO] BATCH RESULTS: 396 tests: ALL PASS
-          ...
-          [INFO] Batch 337
-          [INFO] FPGA BATCH PERFORMANCE 62628 CELLS : 0.2215 GCUPS
-          [INFO] BATCH RESULTS: 26 tests: ALL PASS
-          [INFO] TOTAL TESTS = 553918 : 553918 PASS 0 FAIL
-          [INFO] FPGA MAX BATCH PERFORMANCE = 37.085907 GCUPS
-          [INFO] FPGA OVERALL PERFORMANCE 16493371319 CELLS : 26.2904 GCUPS
-          ```
+Obtain the Intel FPGA PairHMM driver package from Intel. Run the following command to install Intel FPGA PairHMM package:
+```
+rpm -ivh /tools/work/intel-fpga-pairhmm-pac_a10-1.1.3-1.x86_64.rpm
+```
+This command will install the Intel FPGA PairHMM collateral in `/opt/intel/fpga/pairhmm`, create environment scripts in `/etc/profile.d/`, and configure and start the Intel FPGA PairHMM driver systemd service.
+
+** NOTE: This file could be different for Nallatech/Inspur cards. Please contact your Intel representative for the right rpm. **
+
+Next, any user that will access the FPGA PairHMM driver must be in the `fpga` group. To add a user (e.g., `someuser`) to the group, run the following command:
+```
+sudo usermod -aG fpga someuser
+```
+
+## Smoke Test the Intel FPGA PairHMM installation
+
+1. Start a new bash shell to ensure the environment is setup correctly.
+
+2. Check the status of the Intel FPGA PairHMM driver service:
+```
+systemctl status intel-pairhmm-driver
+```
+Example output:
+```
+intel-pairhmm-driver.service - FPGA PairHMM driver service
+   Loaded: loaded (/etc/systemd/system/intel-pairhmm-driver.service; enabled; vendor preset: disabled)
+   Active: active (running) since Thu 2017-10-26 11:15:01 EDT; 39min ago
+ Main PID: 102505 (bash)
+   CGroup: /system.slice/intel-pairhmm-driver.service
+           |-- bash /opt/intel/fpga/pairhmm/nallatech-385a/private/run_driver
+           |-- /opt/intel/fpga/pairhmm/nallatech-385a/private/pairhmm_driver
+```
+
+3. Run the Intel FPGA PairHMM standalone test
+```
+$INTEL_FPGA_PAIRHMM_ROOT/run_test
+```
+_Note: as mentioned above, you must be in the `fpga` group to run this command._
+
+Example output:
+```
+[INFO] Reading test data from stdin
+[INFO] Batch 0
+[INFO] FPGA_PAIRHMM_MIN_BATCH = 0
+[INFO] FPGA BATCH PERFORMANCE      4586106 CELLS :  3.8609 GCUPS
+[INFO] BATCH RESULTS: 396 tests: ALL PASS
+...
+[INFO] Batch 337
+[INFO] FPGA BATCH PERFORMANCE        62628 CELLS :  0.2215 GCUPS
+[INFO] BATCH RESULTS: 26 tests: ALL PASS
+[INFO] TOTAL TESTS = 553918 : 553918 PASS 0 FAIL
+[INFO] FPGA MAX BATCH PERFORMANCE = 37.085907 GCUPS
+[INFO] FPGA OVERALL PERFORMANCE  16493371319 CELLS : 26.2904 GCUPS
+```
+
+## Debugging the Intel FPGA PairHMM Driver Service
+
+1. The `intel-pairhmm-driver` service **is not** `active(running)`
+
+Run this command to view output from the `intel-pairhmm-driver` service and correct the issue:
+```
+sudo journalctl -xeu intel-pairhmm-driver
+```
+
+2. The `intel-pairhmm-driver` service **is** `active(running)`, but `$INTEL_FPGA_PAIRHMM_ROOT/run_test` does not run successfully
+
+Run this command to restart the `intel-pairhmm-driver` service:
+```
+sudo systemctl restart intel-pairhmm-driver
+```
 
 ### Smoke Test with Cromwell, HTCondor and test WDL/JSON 
 This smoke test provides the changes that need to be made to the job-scheduler HTCondor, workflow engine Cromwell to run FPGA based WDL workflow using BIGstack.
