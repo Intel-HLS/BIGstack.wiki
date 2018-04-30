@@ -17,7 +17,7 @@ This Administrator Guide describes installing and configuring BIGstack, running 
    1. [Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#pre-requisites)
    1. [Pre-Requisite Installation and Configuration Instructions](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#pre-requisite-installation-and-configuration-instructions)
    1. [BIGstack Basic Setup](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#bigstack-basic-setup)
-   1. [BIGstack Accelerated Setup With Intel Arria 10 FPGA PCIe Card](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#bigstack-accelerated-setup-with-intel-arria-10-fpga-pcie-card)
+   1. [BIGstack Accelerated Setup With FPGA](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#bigstack-accelerated-setup-with-fpga)
 1. [Admin Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
    1. [Known Issues](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting#known-issues)
    1. [Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting#troubleshooting)
