@@ -5,7 +5,7 @@ These instructions assume we are setting up a new compute node with a new Rush C
 ## Pre-requisites
 Choose a work directory, e.g., `/tools/work`, where we will put all installation files, etc. From this point, we will refer to this directory as `/tools/work`. 
 
-1. **Install the AOCL SDK**. Download the Intel FPGA AOCL SDK from [here](http://dl.altera.com/opencl/?edition=pro). Make sure to select version 17.0. Put the downloaded file in `/tools/work`, unpack it and run the `setup_pro` script contained inside it. When prompted for installation directory, we recommend we `/tools/altera_pro/17.0.0.290`, which we will assume for the remainder of this document. For all other prompts we used the defaults (except for the final two questions about creating desktop shortcuts and launching Quartus – Feel free to choose **NO** to both of those).
+1. **Install the AOCL SDK**. Download the Intel FPGA AOCL SDK from [here](http://dl.altera.com/opencl/?edition=pro). Make sure to select version 17.0. Put the downloaded file in `/tools/work`, unpack it and run the `setup_pro` script contained inside it. When prompted for the installation directory, we recommend providing `/tools/altera_pro/17.0.0.290`, which we will assume for the remainder of this document. For all other prompts, we used the defaults (except for the final two questions about creating desktop shortcuts and launching Quartus – Feel free to choose **NO** to both of those).
 2. **Install the DCP RC BSP**. Please obtain a copy of the Intel PAC A10 BSP from Intel, and place it in `/tools/work`. Once there, copy it to `/tools/altera_pro/dcp_1_0_prc`
 3. Obtain convenience scripts from Intel and place them in `/tools/work`. Use the following commands:
 ```
@@ -91,7 +91,7 @@ aocl diagnose acl0
 
 # Installing the PairHMM FPGA driver
 
-In this section we will install the PairHMM FPGA driver package and its pre-requisites.
+In this section, we will install the PairHMM FPGA driver package and its pre-requisites.
 
 ## Pre-requisites
 
@@ -99,7 +99,7 @@ In this section we will install the PairHMM FPGA driver package and its pre-requ
 ```
 rpm -ivh /tools/work/aocl-rte-XXX.rpm
 ```
-2. Copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+2. For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
 ```
 cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
 ```
@@ -108,7 +108,7 @@ cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board
 
 Obtain the Intel FPGA PairHMM driver package from Intel. Run the following command to install Intel FPGA PairHMM package:
 ```
-rpm -ivh /cluster_share/tools/dcp_rc_fpga/intel-fpga-pairhmm-pac_a10-1.1.3-1.x86_64.rpm
+rpm -ivh /tools/work/intel-fpga-pairhmm-pac_a10-1.1.3-1.x86_64.rpm
 ```
 This command will install the Intel FPGA PairHMM collateral in `/opt/intel/fpga/pairhmm`, create environment scripts in `/etc/profile.d/`, and configure and start the Intel FPGA PairHMM driver systemd service.
 
