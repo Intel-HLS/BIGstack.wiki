@@ -126,3 +126,5 @@ This gives you a list of installed devices on your machine. The output below is 
     DIAGNOSTIC_PASSED
 ```
 Assuming your board shows `device acl0`, this verifies the PCIe BSP and hardware: `aocl diagnose acl0`
+
+NEXT: [Install and Test the FPGA PairHMM package](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment/_edit#install-the-intel-fpga-pairhmm-rpm-package)
