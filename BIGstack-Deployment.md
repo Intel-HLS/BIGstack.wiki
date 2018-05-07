@@ -526,7 +526,7 @@ sudo reboot
 
 **Test OpenCL**
 ```
-source /tools/altera_pro/fpga-env 17.0.0.290/dcp.sh
+source /tools/altera_pro/17.0.0.290/dcp.sh
 $DCP_LOC/opencl/opencl_bsp/linux64/libexec/setup_permissions.sh
 cd $DCP_LOC/opencl
 aocl program acl0 ./hello_world.aocx
@@ -564,7 +564,7 @@ rpm -ivh /tools/work/intel-fpga-pairhmm-pac_a10-1.1.3-1.x86_64.rpm
 ```
 This command will install the Intel FPGA PairHMM collateral in `/opt/intel/fpga/pairhmm`, create environment scripts in `/etc/profile.d/`, and configure and start the Intel FPGA PairHMM driver systemd service.
 
-** NOTE: This file could be different for Nallatech/Inspur cards. Please contact your Intel representative for the right rpm. **
+**NOTE: This file could be different for Nallatech/Inspur cards. Please contact your Intel representative for the right rpm.**
 
 Next, any user that will access the FPGA PairHMM driver must be in the `fpga` group. To add a user (e.g., `someuser`) to the group, run the following command:
 ```
@@ -653,7 +653,7 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
              if [ "${nativeSpecs}" != "" ]; then
                 REQ_FPGA_STRING="$REQ_FPGA_STRING && ( ${nativeSpecs} )"
              fi
-             ENV_FPGA_STRING="LD_LIBRARY_PATH=/opt/altera/aocl-rte/board/nalla_pcie/linux64/lib:/opt/altera/aocl-rte/host/linux64/lib:/opt/intel/fpga/pairhmm/nallatech-385a/client;FPGA_PAIRHMM_MIN_BATCH=1000000"
+             ENV_FPGA_STRING="LD_LIBRARY_PATH=/opt/altera/aocl-rte/board/pac_a10/linux64/lib:/opt/altera/aocl-rte/host/linux64/lib:/opt/intel/fpga/pairhmm/pac_a10/client;FPGA_PAIRHMM_MIN_BATCH=1000000"
           fi
        ```   
        **Note**: The paths mentioned in the `ENV_FPGA_STRING` might be different for your environment.
