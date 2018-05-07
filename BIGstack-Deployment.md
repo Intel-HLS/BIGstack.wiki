@@ -668,7 +668,7 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
          	command {
        		   env \
        		   && \
-       		   /opt/intel/fpga/pairhmm/nallatech-385a/client/run_test
+       		   /opt/intel/fpga/pairhmm/pac_a10/client/run_test
        	    }
        	    runtime {
        		   require_fpga: "yes"
@@ -685,6 +685,6 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
        ```
     1. Submit the workflow to Cromwell Service by running the following command:
        ```bash
-       curl -v -XPOST http://127.0.0.1:8000/api/workflows/v1 -F wdlSource=@host_pairhmm.wdl -F workflowInputs=@host_pairhmm.json
+       curl -v -XPOST http://127.0.0.1:8000/api/workflows/v1 -F workflowSource=@host_pairhmm.wdl -F workflowInputs=@host_pairhmm.json
        ```
 #### NEXT: [Admin Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
