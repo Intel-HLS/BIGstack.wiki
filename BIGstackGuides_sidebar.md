@@ -37,4 +37,4 @@ This User Guide describes the architecture of BIGstack, how to use BIGstack to a
     1. [Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/User-Troubleshooting#troubleshooting)
     1. [Reporting an Issue](https://github.com/Intel-HLS/BIGstack/wiki/User-Troubleshooting#reporting-an-issue)
 
-## [Cluster Benchmarking Insights](https://github.com/Intel-HLS/BIGstack/wiki/Cluster-Benchmarking-Insights)
+#### [Cluster Benchmarking Insights](https://github.com/Intel-HLS/BIGstack/wiki/Cluster-Benchmarking-Insights)
