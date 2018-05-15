@@ -18,7 +18,7 @@ The Single-Sample Germline Variant Calling pipeline effectively stream the per-s
 
 <p align="center">
    <strong><em>Figure 1 GATK4 Single Sample Germline Variant Calling Workflow</em></strong>
-   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_GATK4_workflow.png">
+   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/GATK4_paper.png" width="200" height="400">
 </p>
 
 We have optimized the Single Sample Germline workflow and their configurations for latency and throughput. Some steps in the workflows, such as SamToFastqAndBwaMemAndMba and SortSampleBam, effectively parallelize across processor cores, so for the latency configuration, we set these tools to take advantage of all the processor cores in the system so that a single workflow finishes as quickly as possible. By default, this configuration is set to 56 (2 x 28 core Intel Xeon Scalable Platinum 8180), but we recommend adjusting this to match the cores available on your target system. Increasing these parameters beyond the number of available cores in the system is possible, but results in contention for processor cores and slower execution. In the throughput configuration, the goal is to maximize the number of workflows that can run simultaneously, so the threads assigned to SamToFastqAndBwaMemAndMba and SortSampleBam are reduced to 2 threads. For additional details, see Table 1&2 below. 
