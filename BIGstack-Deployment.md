@@ -33,7 +33,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>Required to run Cromwell service.</p>
 </td>
 <td rowspan="2" width="400">
-<p>Pre-requisite system configuration (across all nodes).</p>
+<p><b>Pre-requisite system configuration (across all nodes).</b></p>
 </td>
 </tr>
 <tr>
@@ -58,7 +58,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>A version control system for tracking changes to the open-sourced BIGstack services.</p>
 </td>
 <td rowspan="4" width="400">
-<p>Pre-requisite software using standard installation and configuration, to be installed on the application node of the appliance.</p>
+<p><b>Pre-requisite software using standard installation and configuration, to be installed on the application node of the appliance.</b></p>
 </td>
 </tr>
 <tr>
@@ -102,10 +102,10 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>17.0.4.0-ce</p>
 </td>
 <td width="400">
-<p>[Optional] Used by Cromwell to run containerized jobs.</p>
+<p><b>[Optional]</b> Used by Cromwell to run containerized jobs.</p>
 </td>
 <td rowspan="3" width="400">
-<p>Pre-requisite services using customized installation and configuration (to be custom-installed on both application node and all compute nodes, see details below).</p>
+<p><b>Pre-requisite services using customized installation and configuration (to be custom-installed on both application node and all compute nodes, see details below).</b></p>
 </td>
 </tr>
 <tr>
@@ -141,7 +141,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>Workflow execution engine for BIGstack.</p>
 </td>
 <td width="400">
-<p>Cromwell installation with configuration changes (installed on the application node).</p>
+<p><b>Cromwell installation with configuration changes (installed on the application node).</b></p>
 </td>
 </tr>
 </tbody>
