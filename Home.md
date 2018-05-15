@@ -7,18 +7,18 @@ The current release is _**BIGstack2.5**_ - the changelog with respect to the pre
 <table width="0">
 <tbody>
 <tr>
-<td width="74">
+<td width="150">
 <p align="Center"><strong>Version</strong></p>
 </td>
-<td width="237">
+<td width="700">
 <p align="Center"><strong>Change log from the prior release</strong></p>
 </td>
 </tr>
 <tr>
-<td width="74">
-<p align="Center"><span style="color: green;">BIGstack 2.5 <strong>(current release)</strong></span></p>
+<td width="150">
+<p align="Center"><font color="green">BIGstack 2.5 <strong>(current release)</strong></font></p>
 </td>
-<td width="400">
+<td width="700">
 <ul >
 <li><span style="color: green;">Admin guide updated with support for latest Intel Hardware, Intel SSDs and latest Intel PAC 10 FPGA</span></li>
 <li><span style="color: green;">User guide updated with support for latest GATK4 workflows and GATK4 tutorial workflow</span></li>
@@ -27,10 +27,10 @@ The current release is _**BIGstack2.5**_ - the changelog with respect to the pre
 </td>
 </tr>
 <tr>
-<td width="74">
+<td width="150">
 <p  align="Center">BIGstack 2.0</p>
 </td>
-<td width="400">
+<td width="700">
 <ul>
 <li>Admin guide updated with support for latest Intel Hardware, and Nallatech Arria 10 FPGA.</li>
 <li>Admin Guide updated with cluster mode types</li>
@@ -39,10 +39,10 @@ The current release is _**BIGstack2.5**_ - the changelog with respect to the pre
 </td>
 </tr>
 <tr>
-<td width="74">
+<td width="150">
 <p align="Center">BIGstack 1.0</p>
 </td>
-<td width="400">
+<td width="700">
 <ul>
 <li>First release of BIGstack with guides provided in PDF format.</li>
 </ul>
