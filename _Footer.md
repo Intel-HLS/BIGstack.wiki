@@ -1,1 +1,1 @@
-**Version 2.0 - November 2017**
+**Version 2.5 - May 2018**
