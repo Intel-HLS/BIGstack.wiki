@@ -150,7 +150,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 The following sections describe the various pre-requisites and other software and services that must be installed to use BIGstack.
 
 ## Pre-Requisite Installation and Configuration Instructions
-Software packages and services like Git, Java, SBT and MySQL can be installed and configured normally using the yum software package manager. These software packages do not require any additional configuration for BIGstack, and are only installed on the application node of the appliance being used.
+Software packages and services like Git, Java, SBT, and MySQL can be installed and configured normally using the yum software package manager. These software packages do not require any additional configuration for BIGstack and are only installed on the application node of the appliance being used.
 
 To set up Docker and a job scheduler (HTCondor or SLURM), please follow the additional information provided below for guidance to configure BIGstack. Also note that some of the installation methods are specific to a cluster mode setup and some additional configuration may be necessary.
 
@@ -182,7 +182,7 @@ This creates a repository descriptor for SBT under: `/etc/yum.repos.d/bintray-sb
 
 **Smoke Test** \
 To confirm that your installation of SBT was successful, run this command: `sbt sbt-version` \
-If the system returns the installed version of SBT (`0.13.x`), the installation was successful.
+If the system returns the installed version of SBT (`0.13.x` or higher), the installation was successful.
 
 ### MySQL
 To install MySQL, follow these steps:
@@ -202,7 +202,9 @@ If MySQL is running correctly, the system returns the current instance version.
 1. `systemctl status mysql` \
 If MySQL is running correctly, the system returns the status of MySQL.
 
-### Docker
+### Docker **{OPTIONAL}**
+Docker is only required if your workflows use Docker. In BIGstack, we have found cluster scalability issues for throughput tests with Docker, hence the BIGstack workflows don't use Docker. 
+
 In cluster mode, Docker must be installed and configured on the application node **and on each of the compute nodes.**
 
 To install and configure Docker, follow these steps:
@@ -240,7 +242,7 @@ continue to step 2.
 BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
 
 ### HTCondor
-In cluster mode, install HTCondor so that it treats the application node as the central manager and each of the compute nodes are treated as executor nodes.
+In cluster mode, install HTCondor so that it treats the application node as the central manager and each of the compute nodes is treated as executor nodes.
 
 To install HTCondor, run these commands:
 1. `cd /etc/yum.repos.d`
@@ -435,9 +437,9 @@ Once you have installed all the components necessary for your BIGstack configura
     Use the WFID provided by the response above to check the status of the workflow. 
 
 ## BIGstack Accelerated Setup With FPGA
-This section provides details for an administrator to setup custom hardware (like FPGA) as part of BIGstack and allow users to accelerate part of their workflows.
+This section provides details for an administrator to setup custom hardware (like FPGA) as part of BIGstack and allows users to accelerate part of their workflows.
 
-BIGstack currently supports Intel PAC A10 card, Nallatech 385A and Inspur F10A. This page has been updated to support the latest Intel PAC A10. If you need support for installing and setting up Nallatech/Inspur cards, please go [here](https://github.com/Intel-HLS/BIGstack/wiki/Installation-Support-for-Nallatech-385A-and-Inspur-F10A-FPGA-cards). 
+BIGstack currently supports Intel PAC A10 card, Nallatech 385A, and Inspur F10A. This page has been updated to support the latest Intel PAC A10. If you need support for installing and setting up Nallatech/Inspur cards, please go [here](https://github.com/Intel-HLS/BIGstack/wiki/Installation-Support-for-Nallatech-385A-and-Inspur-F10A-FPGA-cards). 
 
 ### Installing the Intel PAC A10 card
 
@@ -631,7 +633,7 @@ sudo systemctl restart intel-pairhmm-driver
 ### Smoke Test with Cromwell, HTCondor and test WDL/JSON 
 This smoke test provides the changes that need to be made to the job-scheduler HTCondor, workflow engine Cromwell to run FPGA based WDL workflow using BIGstack.
 
-To confirm you installation was successful, follow these steps:
+To confirm your installation was successful, follow these steps:
 
 1. Configure HTCondor nodes with FPGAs\
 Add the following lines to the end of the `/etc/condor/condor_config` file for the nodes that has the FPGA:
