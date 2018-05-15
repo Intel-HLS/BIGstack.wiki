@@ -12,27 +12,21 @@ Each WDL file has an associated JSON file that lists the locations of the datase
  
 For detailed information on writing your own WDL files, see <https://software.broadinstitute.org/wdl/>. The Broad Institute provides step-by-step recommendations for their best practices workflows at <https://software.broadinstitute.org/gatk/best-practices/>.
 
-Intel obtained two versions of the best practices WDL workflows for the Germline Single-Sample Variant Calling as shown in Figure 1 and Figure 2 below:
-* A purely GATK v3.8-based workflow that was tested on Whole Exome Sequencing (WES) data.
-* A hybrid pipeline that uses both GATK v.3.8 and GATK v4.0 as well as additional workflow step optimizations. This hybrid pipeline was tested on the Whole Genome Sequencing (WGS) data.
+Intel supports the GATK4 based Germline and Somatic Workflows - published at <TO BE ADDED>. These workflows were obtained from the Broad Institute and further optimizations are enabled to run on BIGstack. 
 
-Both versions of the Single-Sample Germline Variant Calling pipeline effectively stream the per-sample input data to pre-processing and variant calling segments of the workflow to produce a single gVCF file. These workflows have been tested with the [tools](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#tools) and [datasets](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#datasets) mentioned in their respective sections below. If you have any questions or issues with the instructions provided for the WDL/JSONs, accessing tools or datasets, please contact your Intel representative.
+The Single-Sample Germline Variant Calling pipeline effectively stream the per-sample input data (WES/WGS) to pre-processing and variant calling segments of the workflow to produce a single gVCF file. These workflows have been tested with the [tools](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#tools) and [datasets](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#datasets) mentioned in their respective sections below. If you have any questions or issues with the instructions provided for the WDL/JSONs, accessing tools or datasets, please contact your Intel representative.
 
 <p align="center">
-   <strong><em>Figure 1 GATK3.8 Single Sample Germline Variant Calling Workflow</em></strong>
-   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_GATK3.8_workflow.png">
+   <strong><em>Figure 1 GATK4 Single Sample Germline Variant Calling Workflow</em></strong>
+   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_GATK4_workflow.png">
 </p>
 
-<p align="center">
-   <strong><em>Figure 2 Hybrid Single Sample Germline Variant Calling Workflow</em></strong>
-   <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_HybridPipeline_workflow.png">
-</p>
+We have optimized the Single Sample Germline workflow and their configurations for latency and throughput. Some steps in the workflows, such as SamToFastqAndBwaMemAndMba and SortSampleBam, effectively parallelize across processor cores, so for the latency configuration, we set these tools to take advantage of all the processor cores in the system so that a single workflow finishes as quickly as possible. By default, this configuration is set to 56 (2 x 28 core Intel Xeon Scalable Platinum 8180), but we recommend adjusting this to match the cores available on your target system. Increasing these parameters beyond the number of available cores in the system is possible, but results in contention for processor cores and slower execution. In the throughput configuration, the goal is to maximize the number of workflows that can run simultaneously, so the threads assigned to SamToFastqAndBwaMemAndMba and SortSampleBam are reduced to 2 threads. For additional details, see Table 1&2 below. 
 
-
-For both versions of the Germline Variant Calling Pipeline workflows obtained from the Broad Institute, we have optimized the workflows and their configurations for latency and throughput. Some steps in the workflows, such as SamToFastqAndBwaMem and SortSampleBam, effectively parallelize across processor cores, so for the latency configuration, we set these tools to take advantage of all the processor cores in the system so that a single workflow finishes as quickly as possible. By default, this configuration is set to 56 (2 x 28 core Intel Xeon Platinum 8180), but we recommend adjusting this to match the cores available on your target system. Increasing these parameters beyond the number of available cores in the system is possible, but results in contention for processor cores and slower execution. In the throughput configuration, the goal is to maximize the number of workflows that can run simultaneously, so the threads assigned to SamToFastqAndBwaMem and SortSampleBam are reduced to 2 threads. For additional details, see Table 1-Table 4 below.
+We have further tuned the number of shards and memory for each task to ensure as many jobs can be scheduled and run to completion. Depending on your environment, the memory for tasks would also have to be tuned. 
 
 <table width="0">
-<caption><strong><em>Table 1 Latency Optimized Tool Settings for GATK 3.8 Paired Single Sample Workflow</em></strong></caption>
+<caption><strong><em>Table 1 Latency Optimized Tool Settings for GATK 4 Single Sample Workflow</em></strong></caption>
 <tbody>
 <tr>
 <td width="250">
@@ -47,20 +41,30 @@ For both versions of the Germline Variant Calling Pipeline workflows obtained fr
 </tr>
 <tr>
 <td width="127">
-<p>SamToFastqAndBwaMem</p>
+<p>SamToFastqAndBwaMemAndMba</p>
 </td>
 <td width="131">
 <p>GATK</p>
 </td>
 <td width="261">
-<p>Runtime cpu = 56 (maximum cores available)<br /> Application Threads: BWA: 52, SamToFastq: 2 and Samtools: 2</p>
+<p>Runtime cpu = 56 (maximum cores available)<br /> Application Threads: BWA: 52, SamToFastq: 1 and MergeBamAlignment: 1</p>
 </td>
 </tr>
+<tr>
+<td width="127">
+<p>SortSampleBam</p>
+</td>
+<td width="131">
+<p>Samtools</p>
+</td>
+<td width="261">
+<p>Runtime cpu = 56 (maximum cores available)<br /> Application Threads: 56</p>
+</td>
+</tr>  
 </tbody>
 </table>
 
-<table width="0">
-<caption><strong><em>Table 2 Throughput Optimized Tool Settings for GATK 3.8 Paired Single Sample Workflow</em></strong></caption>
+<table width="0"><caption><strong><em>Table 2&nbsp;Throughput Optimized Tool Settings for GATK 4 Single Sample Workflow</em></strong></caption>
 <tbody>
 <tr>
 <td width="250">
@@ -75,349 +79,236 @@ For both versions of the Germline Variant Calling Pipeline workflows obtained fr
 </tr>
 <tr>
 <td width="127">
-<p>SamToFastqAndBwaMem</p>
+<p>SamToFastqAndBwaMemAndMba</p>
 </td>
 <td width="131">
 <p>GATK</p>
 </td>
 <td width="261">
-<p>Runtime cpu = 2 <br /> Application Threads: BWA: 2, SamToFastq and Samtools: timeshare</p>
+<p>Runtime cpu =&nbsp;2&nbsp;<br /> Application Threads: BWA: 2, SamToFastq and MergeBamAlignment:&nbsp;timeshare</p>
+</td>
+</tr>
+<tr>
+<td width="127">
+<p>SortSampleBam</p>
+</td>
+<td width="131">
+<p>Samtools</p>
+</td>
+<td width="261">
+<p>Runtime cpu = 2&nbsp;<br /> Application Threads:&nbsp;2</p>
 </td>
 </tr>
 </tbody>
 </table>
 
-<table width="0">
-<caption><strong><em>Table 3 Latency Optimized Tool Settings for Hybrid Paired Single Sample Workflow</em></strong></caption>
-<tbody>
-<tr>
-<td width="250">
-<p><strong>Tool </strong></p>
-</td>
-<td width="150">
-<p><strong>Source </strong></p>
-</td>
-<td width="500">
-<p><strong>Optimized Settings</strong></p>
-</td>
-</tr>
-<tr>
-<td width="250">
-<p>SamToFastqAndBwaMemAndMba</p>
-</td>
-<td width="150">
-<p>GATK</p>
-</td>
-<td width="500">
-<p>Runtime cpu = 56 (maximum cores available)<br /> Application Threads: BWA: 54, SamToFastq: 1 and MergeBamAlignment: 1</p>
-</td>
-</tr>
-<tr>
-<td width="250">
-<p>SortSampleBam</p>
-</td>
-<td width="150">
-<p>Samtools</p>
-</td>
-<td width="500">
-<p>Runtime cpu = 56 (maximum cores available)<br /> Application Threads: 56 (maximum cores available)</p>
-</td>
-</tr>
-</tbody>
-</table>
-
-<table width="0">
-<caption><strong><em>Table 4 Throughput Optimized Tool Settings for Hybrid Paired Single Sample Workflow</em></strong></caption>
-<tbody>
-<tr>
-<td width="250">
-<p><strong>Tool </strong></p>
-</td>
-<td width="150">
-<p><strong>Source </strong></p>
-</td>
-<td width="500">
-<p><strong>Optimized Settings</strong></p>
-</td>
-</tr>
-<tr>
-<td width="250">
-<p>SamToFastqAndBwaMemAndMba</p>
-</td>
-<td width="150">
-<p>GATK</p>
-</td>
-<td width="500">
-<p>Runtime cpu = 2<br /> Application Threads: BWA: 2, SamToFastq and MergeBamAlignment: timeshare</p>
-</td>
-</tr>
-<tr>
-<td width="250">
-<p>SortSampleBam</p>
-</td>
-<td width="150">
-<p>Samtools</p>
-</td>
-<td width="500">
-<p>Runtime cpu = 2<br /> Application Threads: 2</p>
-</td>
-</tr>
-</tbody>
-</table>
 
 **Note**: This guide primarily supports in-depth help for the understanding and executing single-sample variant calling workflows. If you have any questions or issues with the instructions provided for the WDL/JSONs, accessing tools or datasets, please contact your Intel representative.
  
 ## Datasets
 
-Table 5 describes the test data and all the reference files provided by the Broad Institute to test the Single-Sample Variant Calling and Joint Discovery workflows.
+Table 5 describes the test data and all the reference files provided by the Broad Institute to test the Single-Sample Variant Calling workflows. To obtain the real datasets for this workflow - The 24 read group NA12878 Whole Genome Sequences, The Solexa-Trio Whole Genome Sequences, and 50 Exome Sequences from 1000Genomes contact your Intel representative. 
 
-The 24 read group NA12878 Whole Genome Sequences, The Solexa-Trio Whole Genome Sequences, and 50 Exome Sequences from 1000Genomes can be made available by Intel upon request. If any tests/benchmarking is done using these datasets, Intel requests users to acknowledge the Broad Institute for use of this data and when publishing any results.
+If any tests/benchmarking is done using these datasets, Intel requests users to acknowledge the Broad Institute for use of this data and when publishing any results.
 
-To use your own datasets, you need access to the datasets’ location and the path and filename of each dataset. You also need to update the workflow you are planning to run so that the datasets referred to are the ones you want to use
+To use your own datasets, you need access to the datasets’ location and the path and filename of each dataset. You also need to update the workflow you are planning to run so that the datasets referred to are the ones you want to use.
 
-<table width="0">
-<caption><strong><em>Table 5 Datasets Recommended for Initial Setup and Testing of BIGstack</em></strong></caption>
-<tbody>
-<tr>
-<td colspan="2" width="396">Data Type&nbsp;</td>
-<td width="247">Filename&nbsp;</td>
-<td width="278">File Path</td>
-</tr>
-<tr>
-<td rowspan="9" width="198">Reference<br />Genome</td>
-<td width="198">ref_dict&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.dict</td>
-<td rowspan="27" width="278"><a href="https://console.cloud.google.com/storage/browser/genomics-public-data/resources/broad/hg38/v0/">https://console.cloud.google.com/storage/browser/genomics-public-data/resources/broad/hg38/v0/</a></td>
-</tr>
-<tr>
-<td width="198">ref_fasta&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta</td>
-</tr>
-<tr>
-<td width="198">ref_fasta_index&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.fai</td>
-</tr>
-<tr>
-<td width="198">ref_alt&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.alt</td>
-</tr>
-<tr>
-<td width="198">ref_sa&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.sa</td>
-</tr>
-<tr>
-<td width="198">ref_amb&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.amb</td>
-</tr>
-<tr>
-<td width="198">ref_bwt&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.bwt</td>
-</tr>
-<tr>
-<td width="198">ref_ann&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.ann</td>
-</tr>
-<tr>
-<td width="198">ref_pac&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.fasta.64.pac</td>
-</tr>
-<tr>
-<td rowspan="18" width="198">Resource<br />Files</td>
-<td width="198">dbSNP_vcf&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf</td>
-</tr>
-<tr>
-<td width="198">dbSNP_vcf_index&nbsp;</td>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf.idx</td>
-</tr>
-<tr>
-<td rowspan="2" width="198">known_indels_sites_VCFs</td>
-<td width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.known_indels.vcf.gz</td>
-</tr>
-<tr>
-<td rowspan="2" width="198">known_indels_sites_indices</td>
-<td width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.known_indels.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td rowspan="4" width="198">SNP_resource_files</td>
-<td width="247">hapmap_3.3.hg38.vcf.gz</td>
-</tr>
-<tr>
-<td width="247">1000G_omni2.5.hg38.vcf.gz</td>
-</tr>
-<tr>
-<td width="247">1000G_phase1.snps.high_confidence.hg38.vcf.gz</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf</td>
-</tr>
-<tr>
-<td rowspan="4" width="198">SNP_resource_indices</td>
-<td width="247">hapmap_3.3.hg38.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td width="247">1000G_omni2.5.hg38.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td width="247">1000G_phase1.snps.high_confidence.hg38.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf.idx</td>
-</tr>
-<tr>
-<td rowspan="2" width="198">INDEL_resource_files</td>
-<td width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf</td>
-</tr>
-<tr>
-<td rowspan="2" width="198">INDEL_resource_indices</td>
-<td width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz.tbi</td>
-</tr>
-<tr>
-<td width="247">Homo_sapiens_assembly38.dbsnp138.vcf.idx</td>
-</tr>
-<tr>
-<td rowspan="3" width="198">Small Test<br />Input<br />Datasets</td>
-<td rowspan="3" width="198">flowcell_unmapped_bams</td>
-<td width="247">H06HDADXX130110.1.ATCACGAT.20k_reads.bam&nbsp;</td>
-<td rowspan="3" width="278">
-<p><a href="https://console.cloud.google.com/storage/browser/genomics-public-data/test-data/dna/wgs/hiseq2500/NA12878/">https://console.cloud.google.com/storage/browser/genomics-public-data/test-data/dna/wgs/hiseq2500/NA12878/</a></p>
-</td>
-</tr>
-<tr>
-<td width="247">H06HDADXX130110.2.ATCACGAT.20k_reads.bam</td>
-</tr>
-<tr>
-<td width="247">H06JUADXX130110.1.ATCACGAT.20k_reads.bam</td>
-</tr>
-<tr>
-<td width="198">Interval<br />Files</td>
-<td width="198">scattered_calling_intervals<br />_list&nbsp;</td>
-<td width="247">hg38_wgs_scattered_calling_intervals.txt</td>
-<td width="278">
-<p><a href="https://console.cloud.google.com/storage/browser/gatk-test-data/intervals/">https://console.cloud.google.com/storage/browser/gatk-test-data/intervals/</a></p>
-<p><br />Along with&nbsp;hg38_wgs_scattered_calling_intervals.txt,&nbsp;the following 50 scatter files&nbsp;need to be downloaded from:</p>
-<p><a href="https://console.cloud.google.com/storage/browser/genomics-public-data/resources/broad/hg38/v0/scattered_calling_intervals">https://console.cloud.google.com/storage/browser/genomics-public-data/resources/broad/hg38/v0/scattered_calling_intervals</a></p>
-</td>
-</tr>
-</tbody>
+<table width="0"><caption><strong><em>Table 5 Datasets Recommended for Initial Setup and Testing of BIGstack</em></strong></caption>
+	<tbody>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" colspan="2" width="396">Data Type&nbsp;</td>
+			<td style="height: 22px;" width="247">Filename&nbsp;</td>
+			<td style="height: 22px;" width="278">File Path</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 232px;" rowspan="12" width="198">Reference<br />Genome</td>
+			<td style="height: 22px;" width="198">ref_dict&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.dict</td>
+			<td style="height: 395.6px;" rowspan="23" width="278"><a href="https://console.cloud.google.com/storage/browser/broad-references/hg38/v0">https://console.cloud.google.com/storage/browser/broad-references/hg38/v0</a></td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_fasta&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_fasta_index&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.fai</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_alt&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.alt</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_sa&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.sa</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_amb&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.amb</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_bwt&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.bwt</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_ann&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.ann</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">ref_pac&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.fasta.64.pac</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">contamination_sites_ud</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.contam.UD</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">contamination_sites_bed</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.contam.bed</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">contamination_sites_mu</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.contam.mu</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 163.6px;" rowspan="8" width="198">Resource<br />Files</td>
+			<td style="height: 22px;" width="198">dbSNP_vcf&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.dbsnp138.vcf</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">dbSNP_vcf_index&nbsp;</td>
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.dbsnp138.vcf.idx</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">known_snps_sites_vcf</td>
+			<td style="height: 22px;" width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">known_snps_sites_vcf_index</td>
+			<td style="height: 22px;" width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz.tbi</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 44px;" rowspan="2" width="198">known_indels_sites_VCFs</td>
+			<td style="height: 22px;" width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.known_indels.vcf.gz</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 44px;" rowspan="2" width="198">known_indels_sites_indices</td>
+			<td style="height: 22px;" width="247">Mills_and_1000G_gold_standard.indels.hg38.vcf.gz.tbi</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="247">Homo_sapiens_assembly38.known_indels.vcf.gz.tbi</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 66px;" rowspan="3" width="198">Interval<br />Files</td>
+			<td style="height: 22px;" width="198">wgs_calling_interval_list&nbsp;</td>
+			<td style="height: 22px;" width="247">wgs_calling_regions.hg38.interval_list <sup>*SEE NOTE BELOW </sup></td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">wgs_coverage_interval_list&nbsp;</td>
+			<td style="height: 22px;" width="247">wgs_coverage_regions.hg38.interval_list</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="198">wgs_evaluation_interval_list&nbsp;</td>
+			<td style="height: 22px;" width="247">wgs_evaluation_regions.hg38.interval_list</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 66px;" rowspan="3" width="198">Small Test<br />Input<br />Datasets</td>
+			<td style="height: 66px;" rowspan="3" width="198">flowcell_unmapped_bams</td>
+			<td style="height: 22px;" width="247">H06HDADXX130110.1.ATCACGAT.20k_reads.bam&nbsp;</td>
+			<td style="height: 66px;" rowspan="3" width="278">
+				<p><a href="https://console.cloud.google.com/storage/browser/genomics-public-data/test-data/dna/wgs/hiseq2500/NA12878/">https://console.cloud.google.com/storage/browser/genomics-public-data/test-data/dna/wgs/hiseq2500/NA12878/</a></p>
+			</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="247">H06HDADXX130110.2.ATCACGAT.20k_reads.bam</td>
+		</tr>
+		<tr style="height: 22px;">
+			<td style="height: 22px;" width="247">H06JUADXX130110.1.ATCACGAT.20k_reads.bam</td>
+		</tr>
+	</tbody>
 </table>
 
-**NOTE:** For the Interval file hg_38_wgs_scattered_calling_intervals.txt, replace all occurences of `gs://` with the path to where you downloaded the additional 50 scatter files. 
+**NOTE:** The Exome Interval file isn't hosted by the Broad Institute. Ask you Intel representative for specifically the file: ```whole_exome_illumina_coding_v1.Homo_sapiens_assembly38.targets.interval_list```. 
 
 ## Tools
-Broad-Intel Genomics Stack (BIGstack) makes use of several tools to analyze data. These tools are described below. BIGstack can also make use of other tools, if you have access to them and update your workflows accordingly.
+Broad-Intel Genomics Stack (BIGstack) makes use of several tools to analyze data. These tools are described below. BIGstack can also make use of other tools if you have access to them and update your workflows accordingly.
  
-Both workflows have been modified to use non-dockerized tools for BIGstack. The exact versions of the tools we use as part of these workflows are listed in Table 6 below.
+The workflows are written to use non-dockerized tools for BIGstack. The exact versions of the tools we use as part of these workflows are listed in Table 6 below.
 
-<table width="0">
-<caption><strong><em>Table 6 Tools and Technologies Versions</em></strong></caption>
-<tbody>
-<tr>
-<td width="200">
-<p><strong>Tool </strong></p>
-</td>
-<td width="400">
-<p><strong>Version for WES GATK 3.8 Pipeline</strong></p>
-</td>
-<td width="400">
-<p><strong>Version for WGS Hybrid Pipeline</strong></p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>BWA</p>
-</td>
-<td width="400">
-<p>0.7.15-r1140</p>
-</td>
-<td width="400">
-<p>0.7.15-r1140</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>PICARD</p>
-</td>
-<td width="400">
-<p>2.8.3-SNAPSHOT</p>
-</td>
-<td width="400">
-<p>2.12.0-SNAPSHOT</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>SAMTOOLS</p>
-</td>
-<td width="400">
-<p>1.3.1, using htslib 1.3.1</p>
-</td>
-<td width="400">
-<p>1.3.1, using htslib 1.3.1</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>GATK</p>
-</td>
-<td width="400">
-<p>3.8-1</p>
-</td>
-<td width="400">
-<p>3.8-1 / 4.0 beta 5</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>Python</p>
-</td>
-<td width="400">
-<p>2.7</p>
-</td>
-<td width="400">
-<p>2.7</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>Genomic Kernel Library</p>
-</td>
-<td width="400">
-<p>0.6.0</p>
-</td>
-<td width="400">
-<p>0.6.0</p>
-</td>
-</tr>
-<tr>
-<td width="200">
-<p>Java</p>
-</td>
-<td width="400">
-<p>OpenJDK build 1.8.0.400-b12</p>
-</td>
-<td width="400">
-<p>OpenJDK build 1.8.0.400-b12</p>
-</td>
-</tr>
-</tbody>
+<table width="0"><caption><strong><em>Table 6 Tools and Technologies Versions</em></strong></caption>
+	<tbody>
+		<tr>
+			<td width="200">
+				<p><strong>Tool </strong></p>
+			</td>
+			<td width="400">
+				<p><strong>Version for GATK4 Single Sample Pipeline</strong></p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>BWA</p>
+			</td>
+			<td width="400">
+				<p>0.7.15-r1140</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>PICARD</p>
+			</td>
+			<td width="400">
+				<p>2.12.0-SNAPSHOT</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>SAMTOOLS</p>
+			</td>
+			<td width="400">
+				<p>1.3.1, using htslib 1.3.1</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>GATK</p>
+			</td>
+			<td width="400">
+				<p>4.0.0.0</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>Python</p>
+			</td>
+			<td width="400">
+				<p>2.7</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>Genomic Kernel Library</p>
+			</td>
+			<td width="400">
+				<p>0.8.5</p>
+			</td>
+		</tr>
+		<tr>
+			<td width="200">
+				<p>Java</p>
+			</td>
+			<td width="400">
+				<p>OpenJDK build 1.8.0_171-b10</p>
+			</td>
+		</tr>
+	</tbody>
 </table>
  
-Due to the licensing agreement in place with the GATK3.x toolkit, please contact Broad for a license for GATK 3.8.
+All the tools used here are open-source and made available by the Broad Institute.
 
-If you are going to operate in local mode, please obtain the license before using the tutorial workflow and any additional GATK workflows as part of BIGstack. 
-
-If you are on the BIGstack environment in cluster mode basic or cluster mode accelerated, the licensing agreement must have been satisfied by your administrator on your behalf for you to use the docker images.
- 
 ## GenomicsDB
  
 One of the tools used by the Broad-Intel Genomics Stack (BIGstack) is GenomicsDB, a data store for variants based on the TileDB array storage manager. TileDB is a system for efficiently storing, querying, and accessing sparse and dense matrix/array data. It is developed by researchers at the Intel Science and Technology Center for Big Data (see <http://istc-bigdata.org/tiledb/> for more information on TileDB).
