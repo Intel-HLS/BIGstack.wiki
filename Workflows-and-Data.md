@@ -309,7 +309,7 @@ The workflows are written to use non-dockerized tools for BIGstack. The exact ve
 	</tbody>
 </table>
  
-All the tools used here are open-source and made available by the Broad Institute.
+All the tools used here are open-source and made available by the Broad Institute, and the workflows expect them to be present in the shared file system.
 
 ## GenomicsDB
  
