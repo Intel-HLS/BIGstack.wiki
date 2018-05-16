@@ -34,5 +34,16 @@
      1. Moving the HTCondor job event log (`execution.log`), stderr and stdout files off the Lustre filesystem: 
            The HTCondor schedd daemon uses `fdatasync()` each time it updates the job event log file. Doing this on a shared file system adds a lot of bottleneck. Use a modified `condor_submit` wrapper script that moves the files off the Lustre filesystem. The directory where these files are moved to should be on a local FS on a local disk.
 
+* **Configure SLURM to support high throughput processing** \
+     Based on these recommendations: https://slurm.schedmd.com/high_throughput.html
+
+     1. Increase `/proc/sys/net/ipv4/tcp_max_syn_backlog` from default 1024 to say 2048
+     1. Change `/proc/sys/net/ipv4/tcp_syncookies` from default 0 to 1
+     1. Increase `/proc/sys/net/core/somaxconn` from default 128 to say 512
+     1. Set `/proc/sys/net/ipv4/ip_local_port_range` to “32768 65535”
+     1. Run this command: `ifconfig txqueuelen 4096`
+     1. Set `MaxJobCount` to 20000 in slurm.conf
+     1. Set `MinJobAge` to 60 in slurm.conf
+     1. Set `SchedulerParameters=sched_min_interval=200000` in slurm.conf
 
 **NOTE: If you need access to any of these scripts, kindly contact your Intel representative.**
