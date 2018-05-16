@@ -73,10 +73,13 @@ Due to high compute and space requirements for this workflow (16+ cores, > 750 G
  
 The workflow and the JSON configurations are available at <https://github.com/gatk-workflows/intel-gatk4-germline-snps-indels> repository. The `README` file contains instructions on what changes to make to the WDL and JSON files, along with instructions on how to download and set up the tools needed for this workflow. 
  
-There are multiple JSON files: one optimized for latency (`56T_Exome_NonDocker.json`) and one optimized for throughput (`2T_Exome_NonDocker.json`). To obtain access to the WES data, please contact your Intel or Broad representative.
+There are multiple WDL/JSON files: each configured for a specific case of running WGS/WES - Latency/Throughput. To obtain access to the WES/WGS data to run these workflows, please contact your Intel or Broad representative.
+
+## GATK4 Somatic Workflow with WGS datasets
  
-**Note:** Modify the path to the datasets and tools in the WDL and JSON files as per where you host them in
-your shared file system.
+Similar to the prior workflow, due to high compute and space requirements for this workflow (16+ cores, > 2TB available disk space), we only endorse running this workflow in cluster mode. 
+
+The workflow and the JSON configurations are available at <https://github.com/gatk-workflows/intel-gatk4-somatic-with-preprocessing> repository. The `README` file contains instructions on what changes to make to the WDL and JSON files, along with instructions on how to download the datasets and set up the tools needed for this workflow. 
  
 ## Joint Discovery Workflow
 
