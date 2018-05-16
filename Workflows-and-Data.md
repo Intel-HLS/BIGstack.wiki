@@ -327,7 +327,7 @@ GenomicsDB stores variant data in a 2D TileDB array where:
  
 GenomicsDB can be set up to store variant data across multiple partitions of an array. All the data belonging to one partition of an array is stored in a single file system. Thus, by creating multiple partitions, users can store data across multiple hosts/nodes in a cluster. Array partitioning is useful when the data to be stored and queried is very large and cannot fit within a single machine/node. Alternatively, the user might wish to store array partitions in different nodes so that downstream queries and analysis can be run in a distributed manner for scalability and/or performance.
 
-You can download GenomicsDB here: <https://github.com/Intel-HLS/GenomicsDB>
+GenomicsDB can be enabled with docker images using: https://github.com/Intel-HLS/GenomicsDB/wiki/Try-out-Docker-images#docker-images. GenomicsDB source code is available at <https://github.com/Intel-HLS/GenomicsDB>.
  
 ## Genomics Kernel Library
  
@@ -354,6 +354,17 @@ The kernels provided by the GKL include:
 </td>
 <td width="500">
 <p>AVX, AVX-512, and FPGA optimized versions of the PairHMM algorithm, which is used to perform pairwise alignment of reads vs. haplotypes in GATK HaplotypeCaller and MuTect2</p>
+</td>
+<td width="200">
+<p>HaplotypeCaller and MuTect2</p>
+</td>
+</tr>
+<tr>
+<td width="132">
+<p>Smith Waterman</p>
+</td>
+<td width="500">
+<p>AVX, AVX-512 optimized versions of the Smith-Waterman algorithm, which is used to identify potentially variant sites in GATK HaplotypeCaller and MuTect2</p>
 </td>
 <td width="200">
 <p>HaplotypeCaller and MuTect2</p>
