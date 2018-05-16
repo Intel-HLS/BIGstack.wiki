@@ -301,7 +301,10 @@ To configure SLURM, we made the following changes:
     1. Line 12: set `ControlMachine=<hostname>`. Change `hostname` to the correct host name. 
     1. Lines 76 and 78: change log file locations to meet your requirements, if necessary. 
     1. Line 93: add comma-separated node names on the second-to-last line (whichever nodes are part of the SLURM system). 
-    1. Line 94: set `PartitionName = "abc"` to match `{String queue = "abc"}` in the Cromwell config file (Line 353).
+    1. Line 94: set `PartitionName=verylong Default=NO LLN=YES` to match `{String queue = "long"}` in the Cromwell config file (Line 353).
+    1. Add a line after 94 to set `SelectTypeParameters=CR_LLN`. \
+       **(iv)** and **(v)** enables SLURM to support LLN (least loaded node) scheduling. This results in SLURM jobs being allocated in a round robin fashion across available nodes, as opposed to filling up one node first before allocating jobs on another node.
+
 1. In `slurmdbd.conf`, set lines 36 and 37 to point to the correct MySQL instance (`hostname username, password`).
 
 ## BIGstack Basic Setup
@@ -373,7 +376,7 @@ https://raw.githubusercontent.com/broadinstitute/cromwell/29_hotfix/core/src/mai
        Int runtime_minutes = 600
        Int cpu = 1
        Int memory_mb = 1024
-       String queue = "debug"
+       String queue = "long" 
        String? docker
        """
        submit = """
