@@ -12,7 +12,7 @@ Each WDL file has an associated JSON file that lists the locations of the datase
  
 For detailed information on writing your own WDL files, see <https://software.broadinstitute.org/wdl/>. The Broad Institute provides step-by-step recommendations for their best practices workflows at <https://software.broadinstitute.org/gatk/best-practices/>.
 
-Intel supports the GATK4 based Germline and Somatic Workflows - published at https://github.com/gatk-workflows/intel-gatk4-germline-snps-indels. These workflows were obtained from the Broad Institute and further optimizations are enabled to run on BIGstack. 
+Intel supports the GATK4 based Germline and Somatic Workflows - published at https://github.com/gatk-workflows. These workflows were obtained from the Broad Institute and further optimizations are enabled to run on BIGstack. 
 
 The Single-Sample Germline Variant Calling pipeline effectively stream the per-sample input data (WES/WGS) to pre-processing and variant calling segments of the workflow to produce a single gVCF file. These workflows have been tested with the [tools](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#tools) and [datasets](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data#datasets) mentioned in their respective sections below. If you have any questions or issues with the instructions provided for the WDL/JSONs, accessing tools or datasets, please contact your Intel representative.
 
