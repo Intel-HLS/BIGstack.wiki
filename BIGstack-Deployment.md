@@ -352,7 +352,7 @@ https://raw.githubusercontent.com/broadinstitute/cromwell/29_hotfix/core/src/mai
         * Replace `pass` with the password of the user created in step 1.a above.\
     If HTCondor is your job scheduler of choice, proceed to step 7. If your job scheduler of choice is SLURM, skip to step 8, then proceed to step 9.
 1. Edit the configuration file from step 5 in the following places: 
-    1. In line 220, substitute `HTCondor` for `Local`:
+    1. In line 220, substitute `HtCondor` for `Local`:
        ```scala
        backend{
        default = "Local"
