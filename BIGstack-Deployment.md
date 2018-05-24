@@ -439,6 +439,9 @@ Once you have installed all the components necessary for your BIGstack configura
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
 
+If the above workflow succeeds, you can consider BIGstack basic setup is completed. For setting up and using FPGA with BIGstack, continue further in this documentation. If not, move onto to the [User Guide](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data)
+
+
 ## BIGstack Accelerated Setup With FPGA
 This section provides details for an administrator to setup custom hardware (like FPGA) as part of BIGstack and allows users to accelerate part of their workflows.
 
@@ -548,7 +551,7 @@ In this section, we will install the PairHMM FPGA driver package and its pre-req
    ```
    rpm -ivh /tools/work/aocl-rte-XXX.rpm
    ```
-1. For RTE setup, copy the contents of BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+1. For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
    ```
    cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
    ```
