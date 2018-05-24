@@ -311,7 +311,7 @@ The workflows are written to use non-dockerized tools for BIGstack. The exact ve
  
 All the tools used here are open-source and made available by the Broad Institute, and the workflows expect them to be present in the shared file system.
 
-## GenomicsDB
+## GenomicsDB **{OPTIONAL for install}**
  
 One of the tools used by the Broad-Intel Genomics Stack (BIGstack) is GenomicsDB, a data store for variants based on the TileDB array storage manager. TileDB is a system for efficiently storing, querying, and accessing sparse and dense matrix/array data. It is developed by researchers at the Intel Science and Technology Center for Big Data (see <http://istc-bigdata.org/tiledb/> for more information on TileDB).
  
@@ -329,7 +329,7 @@ GenomicsDB can be set up to store variant data across multiple partitions of an 
 
 GenomicsDB can be enabled with docker images using: https://github.com/Intel-HLS/GenomicsDB/wiki/Try-out-Docker-images#docker-images. GenomicsDB source code is available at <https://github.com/Intel-HLS/GenomicsDB>.
  
-## Genomics Kernel Library
+## Genomics Kernel Library **{Installation not needed}**
  
 The Genomics Kernel Library (GKL) is a collection of common, compute-intensive kernels used in genomic analysis tools. Intel and the Broad Institute worked together to identify these kernels in GATK. Experts across Intel optimized the kernels for Intel architecture and released them in GKL. Intel and Broad worked together to update GATK to use GKL.
 
@@ -410,8 +410,8 @@ The GKL currently supports optimized native libraries for Linux and OSX and cont
  
 GATK also supports the standard C/C++ applications through an optimized libz.so, a zlib drop-in replacement for optimized compression in a native C/C++ framework. 
 
-GKL is open source and is available in Intel GitHub: <https://github.com/Intel-HLS/GKL>.  
+**For end users, these are integrated into GATK using the precompiled release on Maven Central.**
 
-For end users, these are integrated into GATK using the precompiled release on Maven Central.
+GKL is open source and is available in Intel GitHub: <https://github.com/Intel-HLS/GKL>.  
 
 #### NEXT: [Deploying BIGstack in Local Mode](https://github.com/Intel-HLS/BIGstack/wiki/Deploying-BIGstack-in-Local-Mode)
