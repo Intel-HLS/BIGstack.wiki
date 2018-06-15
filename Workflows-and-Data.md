@@ -233,7 +233,7 @@ To use your own datasets, you need access to the datasets’ location and the pa
 	</tbody>
 </table>
 
-**NOTE:** The Exome Interval file ```whole_exome_illumina_coding_v1.Homo_sapiens_assembly38.targets.interval_list``` is hosted at https://storage.googleapis.com/gatk-test-data/intervals/. 
+**NOTE:** The Exome Interval file ```whole_exome_illumina_coding_v1.Homo_sapiens_assembly38.targets.interval_list``` is hosted at https://console.cloud.google.com/storage/browser/gatk-test-data/intervals/. 
 
 ## Tools
 Broad-Intel Genomics Stack (BIGstack) makes use of several tools to analyze data. These tools are described below. BIGstack can also make use of other tools if you have access to them and update your workflows accordingly.
