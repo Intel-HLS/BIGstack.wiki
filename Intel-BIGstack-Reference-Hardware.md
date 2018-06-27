@@ -14,19 +14,19 @@ This section describes the reference racks Intel recommends for use with Broad-I
 <td width="400">
 <p align="center">
   <strong>Small Flexible 4 Compute Node Rack</strong><br />
-  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_SmallFlexible8ComputeNodeRack.png">
+  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/4-node.png">
 </p>
 </td>
 <td width="400">
 <p align="center">
   <strong>Medium Flexible 8 Compute Node Rack</strong><br />
-  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_SmallFlexible8ComputeNodeRack.png">
+  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/8-node.png">
 </p>
 </td>
 <td width="400">
 <p align="center">
   <strong>High Flexible 24 Compute Node Rack</strong><br />
-  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/Diag_BIGstack_High24FlexibleComputeNodeRack.png">
+  <img src="https://github.com/Intel-HLS/BIGstack/wiki/images/24-node.png">
 </p>
 </td>
 </tr>
@@ -552,7 +552,7 @@ The long-term storage disks reside on two JBOD (just a bunch of disks) arrays. A
 <p style="text-align: center;">&nbsp;</p>
 </td>
 <td colspan="3" width="500">
-<p style="text-align: center;"><strong>Scratch Storage &nbsp;</strong><br /><strong>Direct-attached storage drives in each </strong>compute<strong>, application, </strong>head<strong> node</strong></p>
+<p style="text-align: center;"><strong>Scratch Storage - Direct-attached storage drives in each compute, application, head node</strong></p>
 </td>
 </tr>
 <tr>
