@@ -23,4 +23,4 @@ This guide uses the following text notations:
 In this example, if your username is j.schmoe, enter the command like this: `usermod -aG docker j.schmoe`
 * Screen text is indicated by italics. For example, a step might read “Click _Save_.” This means clicking the button or link that reads “Save” on the screen.
 
-#### NEXT: [Admin Guide](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#bigstack-basic-setup)
+#### NEXT: [Admin Guide](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment)
