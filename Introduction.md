@@ -10,7 +10,7 @@ This wiki focuses on the instructions to install and run Broad Best Practices Wo
 
 ### Get Started
 
-To Get Started on an existing HPC system, navigate to the [Admin Guide Overview](https://github.com/Intel-HLS/BIGstack/wiki/Overview).
+To Get Started on an existing HPC system, navigate to the [Admin Guide Overview](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment).
 
 BIGstack also includes support to run other open-source libraries of genomic analysis tools: Picard, BWA, and Samtools. Users specify the files to be analyzed, what tools they want to use, and the order in which the execution engine (Cromwell) performs the tasks using Workflow Description Language (WDL) files. WDL is a standard developed by the Broad Institute specifically for genomic analysis and is designed to be easily read and written by humans.
 
