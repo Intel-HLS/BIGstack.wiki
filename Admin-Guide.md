@@ -31,147 +31,17 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 ### List of Pre-Requisites
 The pre-requisites listed below are used in the different cluster modes. Please see the instructions in the following sections for the mode you want to set up.
 
-<table width="0">
-  <caption><strong><em>Table 1 Required Software for BIGstack Deployment</em></strong></caption>
-<tbody>
-<tr>
-<td width="190">
-<p><strong>Pre-Requisite </strong></p>
-</td>
-<td width="190">
-<p><strong>Version </strong></p>
-</td>
-<td width="400">
-<p><strong>Function </strong></p>
-</td>
-<td width="400">
-<p><strong>Notes</strong></p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#create-cromwell-user">Create Cromwell User</a></p>
-</td>
-<td width="190">
-<p>&nbsp;</p>
-</td>
-<td width="400">
-<p>Required to run Cromwell service.</p>
-</td>
-<td rowspan="2" width="400">
-<p><b>Pre-requisite system configuration (across all nodes).</b></p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#designate-shared-directory">Designated Shared Directory</a></p>
-</td>
-<td width="190">
-<p>&nbsp;</p>
-</td>
-<td width="400">
-<p>Required for Cromwell file access.</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#git">Git</a></p>
-</td>
-<td width="190">
-<p>1.8</p>
-</td>
-<td width="400">
-<p>A version control system for tracking changes to the open-sourced BIGstack services.</p>
-</td>
-<td rowspan="4" width="400">
-<p><b>Install on the application node.</b></p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#java">Java</a></p>
-</td>
-<td width="190">
-<p>1.8</p>
-</td>
-<td width="400">
-<p>Required to run Cromwell.</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#sbt">SBT</a></p>
-</td>
-<td width="190">
-<p>0.13.15</p>
-</td>
-<td width="400">
-<p>Required to compile Cromwell.</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#mysql">MySQL</a></p>
-</td>
-<td width="190">
-<p>5.6.36</p>
-</td>
-<td width="400">
-<p>Used by Cromwell for persistent storage.</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker">Docker</a></p>
-</td>
-<td width="190">
-<p>17.0.4.0-ce</p>
-</td>
-<td width="400">
-<p><b>[Optional]</b> Used by Cromwell to run 20K-Sample Test.  Can also be used to run full workflows.</p>
-</td>
-<td rowspan="3" width="400">
-<p><b>Install on application node and compute nodes.</b></p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#htcondor">HTCondor</a></p>
-</td>
-<td width="190">
-<p>8.6.1</p>
-</td>
-<td width="400">
-<p>Used by Cromwell as a scheduler to run jobs (specifically while using Cromwell's HTCondor backend).</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#slurm">SLURM</a></p>
-</td>
-<td width="190">
-<p>17.02.7</p>
-</td>
-<td width="400">
-<p>Used by Cromwell as a scheduler to run jobs (alternately, can run HTCondor).</p>
-</td>
-</tr>
-<tr>
-<td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell">Cromwell</a></p>
-</td>
-<td width="190">
-<p>29</p>
-</td>
-<td width="400">
-<p>Workflow execution engine for BIGstack.</p>
-</td>
-<td width="400">
-<p><b>Install on application node with configuration changes.</b></p>
-</td>
-</tr>
-</tbody>
-</table>
+| Pre-Requisite  | Version     | Function                                                                                                                                                      | Install On                                  |
+|----------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| [Git](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#git)            | 1.8         | A version control system for tracking changes to the open-sourced BIGstack services.                                                                          | Application Node                            |
+| [Java](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#java)           | 1.8         | Required to run Cromwell.                                                                                                                                     | Application Node                            |
+| [SBT](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#sbt)            | 0.13.15     | Required to compile Cromwell.                                                                                                                                 | Application Node                            |
+| [MySQL](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#mysql)          | 5.6.36      | Used by Cromwell for persistent storage.                                                                                                                      | Application Node                            |
+| [Docker](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker)         | 17.0.4.0-ce | Used  by Cromwell to run introductory Tutorial.  Can also be used to run full workflows.   If no internet connection, see Docker install instructions below.  | Application & Compute Nodes                 |
+| [HTCondor](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#htcondor)       | 8.6.1       | Used by Cromwell as a scheduler to run jobs (specifically while using Cromwell's HTCondor backend).                                                           | Application & Compute Nodes                 |
+| [SLURM](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#slurm)          | 17.02.7     | Used by Cromwell as a scheduler to run jobs (alternately, can run HTCondor).                                                                                  | Application & Compute Nodes                 |
+| [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell)       | 29          | Workflow execution engine for BIGstack.                                                                                                                       | Application Node with configuration changes |
+
 
 The following sections describe the various pre-requisites and other software and services that must be installed to use BIGstack.
 
