@@ -32,7 +32,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 The pre-requisites listed below are used in the different cluster modes. Please see the instructions in the following sections for the mode you want to set up.
 
 <table width="0">
-  <caption><strong><em>Table 1 Required Software and Configurations for BIGstack Deployment</em></strong></caption>
+  <caption><strong><em>Table 1 Required Software for BIGstack Deployment</em></strong></caption>
 <tbody>
 <tr>
 <td width="190">
@@ -50,7 +50,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#create-cromwell-user">Create Cromwell User</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#create-cromwell-user">Create Cromwell User</a></p>
 </td>
 <td width="190">
 <p>&nbsp;</p>
@@ -64,7 +64,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#designate-shared-directory">Designated Shared Directory</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#designate-shared-directory">Designated Shared Directory</a></p>
 </td>
 <td width="190">
 <p>&nbsp;</p>
@@ -75,7 +75,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#git">Git</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#git">Git</a></p>
 </td>
 <td width="190">
 <p>1.8</p>
@@ -84,12 +84,12 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>A version control system for tracking changes to the open-sourced BIGstack services.</p>
 </td>
 <td rowspan="4" width="400">
-<p><b>Pre-requisite software using standard installation and configuration, to be installed on the application node of the appliance.</b></p>
+<p><b>Install on the application node.</b></p>
 </td>
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#java">Java</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#java">Java</a></p>
 </td>
 <td width="190">
 <p>1.8</p>
@@ -100,7 +100,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#sbt">SBT</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#sbt">SBT</a></p>
 </td>
 <td width="190">
 <p>0.13.15</p>
@@ -111,7 +111,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#mysql">MySQL</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#mysql">MySQL</a></p>
 </td>
 <td width="190">
 <p>5.6.36</p>
@@ -122,21 +122,21 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#docker">Docker</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker">Docker</a></p>
 </td>
 <td width="190">
 <p>17.0.4.0-ce</p>
 </td>
 <td width="400">
-<p><b>[Optional]</b> Used by Cromwell to run containerized jobs.</p>
+<p><b>[Optional]</b> Used by Cromwell to run 20K-Sample Test.  Can also be used to run full workflows.</p>
 </td>
 <td rowspan="3" width="400">
-<p><b>Pre-requisite services using customized installation and configuration (to be custom-installed on both application node and all compute nodes, see details below).</b></p>
+<p><b>Install on application node and compute nodes.</b></p>
 </td>
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#htcondor">HTCondor</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#htcondor">HTCondor</a></p>
 </td>
 <td width="190">
 <p>8.6.1</p>
@@ -147,7 +147,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#slurm">SLURM</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#slurm">SLURM</a></p>
 </td>
 <td width="190">
 <p>17.02.7</p>
@@ -158,7 +158,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 </tr>
 <tr>
 <td width="190">
-<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#cromwell">Cromwell</a></p>
+<p><a href="https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell">Cromwell</a></p>
 </td>
 <td width="190">
 <p>29</p>
@@ -167,7 +167,7 @@ The pre-requisites listed below are used in the different cluster modes. Please 
 <p>Workflow execution engine for BIGstack.</p>
 </td>
 <td width="400">
-<p><b>Cromwell installation with configuration changes (installed on the application node).</b></p>
+<p><b>Install on application node with configuration changes.</b></p>
 </td>
 </tr>
 </tbody>
