@@ -8,7 +8,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 * [Infrastructure Setup](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#infrastructure-setup)
    * [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
    * [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
-* [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#20K-sample-test)
+* [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test)
 
 ## Minimum System Requirements
 
@@ -462,6 +462,6 @@ Once you have installed all the components necessary for your BIGstack configura
 
 If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
-If not using an FPGA, proceed to the 20K Tutorial.  The 20K Tutorial is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
+If not using an FPGA, proceed to the [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test).  The 20K-Sample Test is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
 
-#### NEXT: [Admin Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
+#### NEXT: [20K Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
