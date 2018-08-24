@@ -24,7 +24,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
    * [Docker](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker)
    * [Job Scheduler](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#job-scheduler)
    * [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell)
-   * [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#fpga-install)
+   * [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA)
 
 ### List of Pre-Requisites
 The pre-requisites listed below are used in the different cluster modes. Please see the instructions in the following sections for the mode you want to set up.
@@ -460,6 +460,8 @@ Once you have installed all the components necessary for your BIGstack configura
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
 
-If the above workflow succeeds, you can consider BIGstack basic setup is completed. For setting up and using FPGA with BIGstack, continue further in this documentation. If not, move onto to the [User Guide](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data)
+If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
+
+If not using an FPGA, proceed to the 20K Tutorial.  The 20K Tutorial is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
 
 #### NEXT: [Admin Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
