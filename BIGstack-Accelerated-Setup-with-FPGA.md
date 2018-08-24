@@ -251,3 +251,7 @@ Step 7.ii in [Cromwell]() section enabled HTCondor backend functionality for Cro
        ```bash
        curl -v -XPOST http://127.0.0.1:8000/api/workflows/v1 -F workflowSource=@host_pairhmm.wdl -F workflowInputs=@host_pairhmm.json
        ```
+
+If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  Proceed to the [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test).  The 20K-Sample Test is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
+
+#### NEXT: [20K Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
