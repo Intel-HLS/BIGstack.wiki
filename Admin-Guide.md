@@ -17,6 +17,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 * [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
 * [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
    * [Create Cromwell User](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#create-cromwell-user)
+   * [Designate Shared Directory](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#designate-shared-directory)
    * [Git](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#Git)
    * [Java](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#Java)
    * [sbt](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#sbt)
