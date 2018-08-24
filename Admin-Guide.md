@@ -8,7 +8,7 @@
 
 ## Overview
 
-All of the software components in this install are available open source.  Intel has installed and benchmarked the specific software versions listed in Table 1 below.  
+All software components in this install are available open source.  Intel has installed and benchmarked the specific software versions listed in Table 1 below.  
 
 This guide walks through minimum required hardware, install of pre-requisites, and running a sample genomics workflow as an end-to-end smoke test (20K-Sample Test).  Once the 20K-Sample Test is successfully run, instructions on running Broad best practices WDLs can be found in the User Guide.
 
