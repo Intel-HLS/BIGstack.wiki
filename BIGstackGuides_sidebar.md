@@ -7,6 +7,7 @@
    1. [Infrastructure Setup](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#infrastructure-setup)
       1. [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
       1. [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
+      1. [FPGA Install (Optional)]
    1. [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-sample-test)
 1. [User Guide](https://github.com/Intel-HLS/BIGstack/wiki/Getting-Started)
 1. [Known Issues and Troubleshooting](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting#known-issues)
