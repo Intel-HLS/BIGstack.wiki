@@ -8,6 +8,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 * [Infrastructure Setup](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#infrastructure-setup)
    * [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
    * [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
+   * [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA)
 * [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test)
 
 ## Minimum System Requirements
@@ -25,7 +26,6 @@ This guide walks through minimum required hardware, install of pre-requisites, a
    * [Docker](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker)
    * [Job Scheduler](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#job-scheduler)
    * [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell)
-   * [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA)
 
 ### List of Pre-Requisites
 The pre-requisites listed below are used in the different cluster modes. Please see the instructions in the following sections for the mode you want to set up.
