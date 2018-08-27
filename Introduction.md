@@ -6,11 +6,11 @@ BIGstack consists of ****(1)** a high performance computing (HPC) reference desi
 Intel Select Solution for Genomics is a reference design for an HPC cluster optimized for running secondary analysis applications.  Intel has benchmarked GATK on this reference design, achieving a throughput of 5 whole genomes (WGS) per compute node per day.  For full details on these internal performance benchmarks, please see [Intel's white paper](https://www.intel.com/content/www/us/en/healthcare-it/solutions/documents/accelerate-genomics-research-white-paper.html).  The design is available through each customers’ preferred vendor.
 
 ### (2) Install Instructions:  
-This wiki focuses on the instructions to install and run Broad Best Practices Workflows on an existing system.  The first half ([Admin Guide](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment)) provides step-by-step instructions to install pre-requisites, which include a job scheduler, Docker, and MySQL, as well as Cromwell and Broad Best Practices Workflows.  The second half ([User Guide](https://github.com/Intel-HLS/BIGstack/wiki/Workflows-and-Data)) provides instructions on how to run Broad Best Practices Workflows, or WDLs, on the system.  
+This wiki focuses on the instructions to install and run Broad Best Practices Workflows on an existing system.  The first half ([Admin Guide](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide)) provides step-by-step instructions to install pre-requisites, which include a job scheduler, Docker, and MySQL, as well as Cromwell and Broad Best Practices Workflows.  The second half ([User Guide](https://github.com/Intel-HLS/BIGstack/wiki/User-Guide)) provides instructions on how to run Broad Best Practices Workflows, or WDLs, on the system.  
 
 ### Get Started
 
-To Get Started on an existing HPC system, navigate to the [Admin Guide Overview](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment).
+To Get Started on an existing HPC system, navigate to the [Admin Guide Overview](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide).
 
 BIGstack also includes support to run other open-source libraries of genomic analysis tools: Picard, BWA, and Samtools. Users specify the files to be analyzed, what tools they want to use, and the order in which the execution engine (Cromwell) performs the tasks using Workflow Description Language (WDL) files. WDL is a standard developed by the Broad Institute specifically for genomic analysis and is designed to be easily read and written by humans.
 
