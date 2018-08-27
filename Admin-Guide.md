@@ -14,6 +14,15 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 
 ## Minimum System Requirements
 
+|                            | Requirement                                                                                                          | Note                                                                                            |
+|----------------------------|----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| CPU                        | (2x)   Intel® Xeon® Gold Processors per node                                                                         | Genome   throughput linearly correlated to CPU core count; >20 cores per CPU is   recommended   |
+| Memory                     | 192GB per   compute node                                                                                             |                                                                                                 |
+| Expansion Cards [Optional] | (1x)   Intel® PAC® w/Arria® 10 GX FPGA per compute node                                                              |                                                                                                 |
+| Local Storage              | Either (1x) 2TB NVMe  SSD per node for single WGS testing  OR (4x) 4TB NVMe SSDs per node for WGS throughput testing | Required   for local scratch                                                                    |
+| OS Drive                   | (2x) 480GB NVMe SSD per node                                                                                         | For   local OS  and   applications                                                              |
+| Storage                    | Shared   File System (Lustre preferred) with 35TB storage per compute node                                           |                                                                                                 |
+
 ## Infrastructure Setup
 
 * [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
