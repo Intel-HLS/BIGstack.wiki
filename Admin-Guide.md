@@ -57,8 +57,6 @@ The following sections describe the various pre-requisites and other software an
 ### Install and Configuration
 Software packages and services like Git, Java, SBT, and MySQL can be installed and configured normally using the yum software package manager. These software packages do not require any additional configuration for BIGstack and are only installed on the application node of the appliance being used.
 
-To set up Docker and a job scheduler (HTCondor or SLURM), please follow the additional information provided below for guidance to configure BIGstack. Also note that some of the installation methods are specific to a cluster mode setup and some additional configuration may be necessary.
-
 #### Create Cromwell User
 To continue with deployment, create a Cromwell user (named `cromwell`) in all cluster nodes. The user needs to have the same user ID and group ID across all nodes. Intel recommends using LDAP to handle this, but manual user creation is also acceptable.
 
