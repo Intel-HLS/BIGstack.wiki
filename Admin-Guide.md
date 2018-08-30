@@ -343,4 +343,4 @@ If the above workflow succeeds, all the necessary pre-requisites are installed c
 
 If not using an FPGA, proceed to the [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test).  The 20K-Sample Test is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
 
-#### NEXT: [20K Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Troubleshooting)
+#### NEXT: [20K Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-sample-test)
