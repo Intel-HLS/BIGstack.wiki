@@ -84,7 +84,7 @@ To install SBT, run these commands:
 This creates a repository descriptor for SBT under: `/etc/yum.repos.d/bintray-sbt-rpm.repo` and installs SBT. 
 
 **Smoke Test:**
-To confirm that your installation of SBT was successful, run this command: `sbt sbt-version` \
+To confirm that your installation of SBT was successful, run this command: `sbt sbtVersion` \
 If the system returns the installed version of SBT (`0.13.x` or higher), the installation was successful.
 
 #### MySQL
