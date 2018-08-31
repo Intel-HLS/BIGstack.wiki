@@ -105,7 +105,7 @@ If MySQL is running correctly, the system returns the current instance version.
 1. `systemctl status mysql` \
 If MySQL is running correctly, the system returns the status of MySQL.
 
-#### Docker **{OPTIONAL}**
+####Docker **{OPTIONAL}**
 Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  For users without internet access who cannot install Docker, install instructions for required tools are provided in the [20K Sample Test]().
 
 WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  Docker is recommended for quick setup.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
