@@ -106,11 +106,14 @@ If MySQL is running correctly, the system returns the current instance version.
 If MySQL is running correctly, the system returns the status of MySQL.
 
 #### Docker **{OPTIONAL}**
-Docker is only required if your workflows use Docker. In BIGstack, we have found cluster scalability issues for throughput tests with Docker, hence the BIGstack workflows don't use Docker. 
+Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  For users without internet access who cannot install Docker, install instructions for required tools are provided in the [20K Sample Test]().
 
-In cluster mode, Docker must be installed and configured on the application node **and on each of the compute nodes.**
+WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  Docker is recommended for quick setup.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
+
+Docker must be installed and configured on the application node **and on each of the compute nodes.**
 
 To install and configure Docker, follow these steps:
+
 1. If necessary, run this command to install yum-utils: `yum install -y yum-utils device-mapper-persistent-data lvm2`
 1. Run these commands: 
     1. `yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo` \
