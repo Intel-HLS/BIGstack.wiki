@@ -146,7 +146,7 @@ continue to step 2.
     1. `systemctl restart docker`
 1. Return to step 1 and retry the smoke test.
  
-#### Job Schedulers
+#### Job Scheduler
 **HTCondor or SLURM**
 BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
 
