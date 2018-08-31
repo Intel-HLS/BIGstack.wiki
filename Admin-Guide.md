@@ -107,13 +107,12 @@ If MySQL is running correctly, the system returns the status of MySQL.
 
 #### Docker 
 **{OPTIONAL}**
-Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  For users without internet access who cannot install Docker, install instructions for required tools are provided in the [20K Sample Test]().
 
-WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  Docker is recommended for quick setup.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
+Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  Docker is recommended for quick setup.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
 
-Docker must be installed and configured on the application node **and on each of the compute nodes.**
+Users who cannot (or choose not to) install Docker can proceed to Job Scheduler install.
 
-To install and configure Docker, follow these steps:
+Docker must be installed and configured on the application node **and on each of the compute nodes.**  To install and configure Docker, follow these steps:
 
 1. If necessary, run this command to install yum-utils: `yum install -y yum-utils device-mapper-persistent-data lvm2`
 1. Run these commands: 
