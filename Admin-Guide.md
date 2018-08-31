@@ -108,9 +108,11 @@ If MySQL is running correctly, the system returns the status of MySQL.
 #### Docker 
 **{OPTIONAL}**
 
-Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  Docker is recommended for quick setup.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
+Docker is used to run the introductory 20K Sample Test, and can be used to run full Broad Best Practices Workflows.  WDLs optimized by Intel for HPC clusters do not utilize Docker because of scalability issues with WGS throughput testing.  
 
-Users who cannot (or choose not to) install Docker can proceed to Job Scheduler install.
+Docker is recommended for quick setup, especially on single node systems.  Experienced bioinformaticists, however, can install tool binaries and skip containerization. 
+
+Users who cannot (or choose not to) install Docker can proceed to [Job Scheduler install](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#job-scheduler).
 
 Docker must be installed and configured on the application node **and on each of the compute nodes.**  To install and configure Docker, follow these steps:
 
