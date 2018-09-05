@@ -37,6 +37,6 @@ To submit, monitor, and receive output from these workflows, follow these steps:
 1. **View 20k Single Sample Workflow Output** \
 To view the output of this tutorial 20k Single Sample workflow, execute `step05_Single_Sample_20k_Workflow_Output.sh`.
 
-If the 20k Tutorial ran successfully, congratulations!  BIGstack is successfully installed and ready for whole genome and whole exome workflows.  Please consult the User Guide for instructions on running Broad Best Practices WDLs on the system.
+If the 20k Tutorial ran successfully, congratulations!  BIGstack is successfully installed and ready for whole genome and whole exome workflows.  Please consult the [User Guide](https://github.com/Intel-HLS/BIGstack/wiki/User-Guide) for instructions on running Broad Best Practices WDLs on the system.
 
  
