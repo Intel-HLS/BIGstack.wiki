@@ -20,7 +20,7 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 | Memory                     | 192GB per   compute node                                                                                             |                                                                                                 |
 | Expansion Cards [Optional] | (1x)   Intel® PAC® w/Arria® 10 GX FPGA per compute node                                                              |                                                                                                 |
 | Local Storage              | Either (1x) 2TB NVMe  SSD per node for single WGS testing  OR (4x) 4TB NVMe SSDs per node for WGS throughput testing | Required   for local scratch                                                                    |
-| OS Drive                   | (2x) 480GB NVMe SSD per node                                                                                         | For   local OS  and   applications                                                              |
+| OS Drive                   | (2x) 480GB SSD per node                                                                                         | For   local OS  and   applications                                                              |
 | Storage                    | Shared   File System (Lustre preferred) with 35TB storage per compute node                                           |                                                                                                 |
 
 ## Infrastructure Setup
