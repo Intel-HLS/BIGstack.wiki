@@ -4,12 +4,20 @@ This section provides details for an administrator to setup custom hardware (lik
 BIGstack currently supports Intel PAC A10 card, Nallatech 385A, and Inspur F10A. This page has been updated to support the latest Intel PAC A10. If you need support for installing and setting up Nallatech/Inspur cards, please go [here](https://github.com/Intel-HLS/BIGstack/wiki/Installation-Support-for-Nallatech-385A-and-Inspur-F10A-FPGA-cards). 
 
 There are two main sections to this Guide:
-1. [Installing the Intel PAC A10 card](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-intel-pac-a10-card)
+1. [Installing the Intel PAC A10 Card](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-intel-pac-a10-card)
 1. [Installing the pairHMM FPGA Driver](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-pairhmm-fpga-driver)
 
 ### Installing the Intel PAC A10 card
 
 These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
+
+1. Go to (https://www.intel.com/content/www/us/en/programmable/solutions/acceleration-hub/acceleration-stack.html) and select the Software tab
+1. Follow links in “Acceleration Stack for Runtime” section to download archive file for Acceleration Stack 1.1
+1. Select Resources tab
+1. Download “Intel Acceleration Stack Quick Start Guide for Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA” document from the “FPGA Designer” section
+1. Go through sections 1 to 5 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
+1. Download “OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide” document
+1. Go through sections 1 to 4 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
 
 ### Pre-requisites
 Choose a work directory, e.g., `/tools/work`, where we will put all installation files, etc. From this point, we will refer to this directory as `/tools/work`. 
