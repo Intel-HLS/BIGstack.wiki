@@ -1,4 +1,4 @@
-### BIGstack Accelerated Setup With FPGA
+## BIGstack Accelerated Setup With FPGA
 This section provides details for an administrator to setup custom hardware (like FPGA) as part of BIGstack and allows users to accelerate part of their workflows.
 
 BIGstack currently supports Intel PAC A10 card, Nallatech 385A, and Inspur F10A. This page has been updated to support the latest Intel PAC A10. If you need support for installing and setting up Nallatech/Inspur cards, please go [here](https://github.com/Intel-HLS/BIGstack/wiki/Installation-Support-for-Nallatech-385A-and-Inspur-F10A-FPGA-cards). 
@@ -7,7 +7,7 @@ There are two main sections to this Guide:
 1. [Installing the Intel PAC A10 Card](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-intel-pac-a10-card)
 1. [Installing the pairHMM FPGA Driver](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-pairhmm-fpga-driver)
 
-### Installing the Intel PAC A10 card
+## Installing the Intel PAC A10 card
 
 These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
 
@@ -19,18 +19,18 @@ These instructions assume we are setting up a new compute node with a new Rush C
 1. Download **“OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide”** document
 1. Go through sections 1 to 4 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
 
-### Installing the PairHMM FPGA driver
+## Installing the PairHMM FPGA driver
 
 In this section, we will install the PairHMM FPGA driver package and its pre-requisites.
 
-## Pre-requisites
+### Pre-requisites
 
 For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
    ```
    cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
    ```
 
-#### FPGA PairHMM Driver
+### FPGA PairHMM Driver
 Each HaplotypeCaller within a GATK instance calls PairHMM on batches of reads and haps via the GKL interface `shacc::calculate()`. This interface is implemented in the PairHMM Shared Accelerator (SHACC) client in the `gkl_pairhmm_shacc` library. The client writes the batch data to the shared memory, and alerts the PairHMM SHACC driver (which is a separate process) when there is data available. The driver then reads the data, and calls the OpenCL PairHMM FPGA kernel, contained in the bit stream file `pairhmm.aocx`, to perform the actual computation on the FPGA chip. Upon completion, the driver alerts the client, which reads the results from the shared memory and sends them back to the GKL process that made the original call.
 
 <p align="center">
