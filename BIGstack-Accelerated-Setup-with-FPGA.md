@@ -26,6 +26,8 @@ These instructions assume we are setting up a new compute node with a new Rush C
 
 In this section, we will install the PairHMM FPGA driver package and its pre-requisites.
 
+#### Please complete the following steps as root
+
 ### Pre-requisites
 
 For RTE setup, copy the BSP directory to `/opt/intel/aocl-rte/board/pac_a10`:
