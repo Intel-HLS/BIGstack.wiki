@@ -25,11 +25,7 @@ In this section, we will install the PairHMM FPGA driver package and its pre-req
 
 ## Pre-requisites
 
-1. Install the AOCL RTE package, which can be [obtained here](http://dl.altera.com/opencl/?edition=pro). Choose release version 17.0, and select the `Intel FPGA Runtime Environment for OpenCL Linux x86-64 RPM` file to download. Simply install the RPM using
-   ```
-   rpm -ivh /tools/work/aocl-rte-XXX.rpm
-   ```
-1. For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+* For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
    ```
    cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
    ```
