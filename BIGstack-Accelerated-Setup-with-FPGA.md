@@ -19,7 +19,7 @@ These instructions assume we are setting up a new compute node with a new Rush C
 1. Select Resources tab
 1. Download **“Intel Acceleration Stack Quick Start Guide for Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA”** document from the “FPGA Designer” section
 1. Go through sections 1 to 5 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
-1. Download **“OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide”** document from the "Software Developer" tab on the Resources page
+1. Download **“OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide”** document from the "Software Developer" section
 1. Go through sections 1 to 4 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
 
 ## Installing the PairHMM FPGA driver
