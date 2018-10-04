@@ -12,11 +12,11 @@ There are two main sections to this Guide:
 These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
 
 1. Go to (https://www.intel.com/content/www/us/en/programmable/solutions/acceleration-hub/acceleration-stack.html) and select the Software tab
-1. Follow links in “Acceleration Stack for Runtime” section to download archive file for Acceleration Stack 1.1
+1. Follow links in **“Acceleration Stack for Runtime”** section to download archive file for Acceleration Stack 1.1
 1. Select Resources tab
-1. Download “Intel Acceleration Stack Quick Start Guide for Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA” document from the “FPGA Designer” section
+1. Download **“Intel Acceleration Stack Quick Start Guide for Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA”** document from the “FPGA Designer” section
 1. Go through sections 1 to 5 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
-1. Download “OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide” document
+1. Download **“OpenCL on Intel Programmable Acceleration Card with Intel Arria 10 GX FPGA Quick Start User Guide”** document
 1. Go through sections 1 to 4 in the guide and make sure to only follow instructions that apply to Acceleration Stack for Runtime (RTE)
 
 ### Pre-requisites
