@@ -6,7 +6,7 @@ BIGstack currently supports Intel PAC A10 card, Nallatech 385A, and Inspur F10A.
 This Guide has the following sections:
 1. [Installing the Intel PAC A10 Card](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-intel-pac-a10-card)
 1. [Installing the pairHMM FPGA Driver](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-pairhmm-fpga-driver)
-1. [FPGA PairHMM Install Smoke Test](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#fpga-pairhmm-install-smoke-test)
+1. [Smoke Test - FPGA PairHMM Install](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#smoke-test---fpga-pairhmm-install)
 1. [FPGA PairHMM Driver Service Debugging](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#fpga-pairhmm-driver-service-debugging)
 1. [End to end smoke test with HTCondor and Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#end-to-end-smoke-test-with-htcondor-and-cromwell)
 
@@ -56,7 +56,7 @@ Next, any user that will access the FPGA PairHMM driver must be in the `fpga` gr
 sudo usermod -aG fpga someuser
 ```
 
-## FPGA PairHMM Install Smoke Test
+### Smoke Test - FPGA PairHMM Install
 
 1. Start a new bash shell to ensure the environment is setup correctly.
 
@@ -97,7 +97,7 @@ Example output:
 [INFO] FPGA OVERALL PERFORMANCE  16493371319 CELLS : 26.2904 GCUPS
 ```
 
-## FPGA PairHMM Driver Service Debugging
+### FPGA PairHMM Driver Service Debugging
 
 1. The `intel-pairhmm-driver` service **is not** `active(running)`
 
