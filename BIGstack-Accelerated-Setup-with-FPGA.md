@@ -8,6 +8,8 @@ This Guide has the following sections:
 1. [Installing the pairHMM FPGA Driver](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-pairhmm-fpga-driver)
 1. [End to end smoke test with HTCondor and Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#end-to-end-smoke-test-with-htcondor-and-cromwell)
 
+#### NOTE:  Users will require sudo access to successfully complete PAC card and pairHMM installs
+
 ## Installing the Intel PAC A10 card
 
 These instructions assume we are setting up a new compute node with a new Rush Creek card on a cluster.
