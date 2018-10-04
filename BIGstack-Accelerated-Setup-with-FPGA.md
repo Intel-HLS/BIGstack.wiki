@@ -8,7 +8,7 @@ This Guide has the following sections:
 1. [Installing the pairHMM FPGA Driver](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#installing-the-pairhmm-fpga-driver)
 1. [FPGA PairHMM Install Smoke Test](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#fpga-pairhmm-install-smoke-test)
 1. [FPGA PairHMM Driver Service Debugging](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#fpga-pairhmm-driver-service-debugging)
-1. [Smoke Test with Cromwell, HTCondor and test WDL/JSON](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#smoke-test-with-cromwell,-htcondor-and-test-WDL/JSON)
+1. [End to end smoke test with HTCondor and Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA#end-to-end-smoke-test-with-htcondor-and-cromwell)
 
 ## Installing the Intel PAC A10 card
 
@@ -113,7 +113,7 @@ Run this command to restart the `intel-pairhmm-driver` service:
 sudo systemctl restart intel-pairhmm-driver
 ```
 
-### Smoke Test with Cromwell, HTCondor and test WDL/JSON 
+### End to end smoke test with HTCondor and Cromwell
 This smoke test provides the changes that need to be made to the job-scheduler HTCondor, workflow engine Cromwell to run FPGA based WDL workflow using BIGstack.
 
 To confirm your installation was successful, follow these steps:
