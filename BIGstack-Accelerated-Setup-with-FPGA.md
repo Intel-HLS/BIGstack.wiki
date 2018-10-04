@@ -26,9 +26,9 @@ In this section, we will install the PairHMM FPGA driver package and its pre-req
 
 ### Pre-requisites
 
-For RTE setup, copy the BSP directory to `/opt/altera/aocl-rte/board/pac_a10`:
+For RTE setup, copy the BSP directory to `/opt/intel/aocl-rte/board/pac_a10`:
    ```
-   cp -r /tools/altera_pro/dcp_1_0_prc/opencl/opencl_bsp /opt/altera/aocl-rte/board/pac_a10
+   cp -r $OPAE_PLATFORM_ROOT/opencl/opencl_bsp /opt/intel/aocl-rte/board/pac_a10
    ```
 
 ### FPGA PairHMM Driver
