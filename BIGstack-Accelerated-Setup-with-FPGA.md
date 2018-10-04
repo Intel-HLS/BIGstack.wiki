@@ -106,6 +106,10 @@ sudo journalctl -xeu intel-pairhmm-driver
 
 2. The `intel-pairhmm-driver` service **is** `active(running)`, but `$INTEL_FPGA_PAIRHMM_ROOT/run_test` does not run successfully
 
+Run this command to check the status of the `intel-pairhmm-driver` service:
+```
+sudo systemctl status intel-pairhmm-driver
+```
 Run this command to restart the `intel-pairhmm-driver` service:
 ```
 sudo systemctl restart intel-pairhmm-driver
