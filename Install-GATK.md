@@ -18,4 +18,6 @@ Once GATK is installed, add the directory with gatk.exe to the path:
 1. `cd /clustershare`
 1. `export PATH=/clustershare/tools/gatk-4.0.8.1:$PATH`
 
-And re-run `gatk --help` or `gatk --list` from any folder on the shared file system to test the path is set.
+Re-run `gatk --help` or `gatk --list` from any folder on the shared file system to test the path is set.
+
+Once GATK is successfully installed, continue to the [User Guide]
