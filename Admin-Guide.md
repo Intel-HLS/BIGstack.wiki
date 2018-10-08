@@ -359,10 +359,11 @@ Once you have installed all the components necessary for your BIGstack configura
     1. Try typing in the curl command (as opposed to copy/paste)
     1. Unset proxies and re-submit.  Proxies can interfere with cromwell.
     1. Use these commands to troubleshoot cromwell and condor:
-        * _List all running condor jobs:_
-        * _List all cromwell workflows:_
-        * _Check that no cromwell workflows are running:_  curl -vXGET localhost:8000/api/workflows/v1/query?status=Running
-        * _Abort a specific workflow:_  curl -vXPOST localhost:8000/api/workflows/v1/90644e9e-c682-48de-ad3f-9acb293b5eaa/abort
+        * _List all running condor jobs:_  `condor_q --all`
+        * _List all running cromwell workflows:_  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * _Check that no cromwell workflows are running:_  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * _Abort a specific workflow:_  `curl -vXPOST localhost:8000/api/workflows/v1/90644e9e-c682-48de-ad3f-9acb293b5eaa/abort`
+    1. Additional troubleshooting support can be found in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/tutorials/HPCIntro/) maintained by the Broad Institute
 
         
 
