@@ -148,6 +148,7 @@ continue to step 2.
  
 #### Job Scheduler
 **HTCondor or SLURM**
+
 BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
 
 ##### HTCondor
