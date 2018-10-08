@@ -20,4 +20,4 @@ Once GATK is installed, add the directory with gatk.exe to the path:
 
 Re-run `gatk --help` or `gatk --list` from any folder on the shared file system to test the path is set.
 
-Once GATK is successfully installed, continue to the [User Guide]
+Once GATK is successfully installed, continue to the [User Guide](https://github.com/Intel-HLS/BIGstack/wiki/User-Guide)
