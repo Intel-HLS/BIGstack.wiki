@@ -338,9 +338,9 @@ Once you have installed all the components necessary for your BIGstack configura
        "helloWorld.hello.name": "World"
     }
     ```
-1. Run these commands to submit and monitor with Cromwell _Note:  Proxies can interfere with Cromwell; if the following command throws a "connection refused" error, try unsetting proxies_: 
+1. Run these commands to submit and monitor with Cromwell: 
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1 –F wdlSource=@/path/to/HelloWorld.wdl –F workflowInputs=@/path/to/HelloWorld.json` \
-    This submits the workflow. 
+    This submits the workflow. **_Note:  Proxies can interfere with Cromwell; if the following command throws a "connection refused" error, try unsetting proxies_**
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
 
