@@ -4,7 +4,7 @@ Detailed instructions for all three options can be found on the Broad Institute'
 
 Create a tools folder within the shared file system:
 1. `mkdir /clustershare/tools`
-1. 'cd /clustershare/tools`
+1. `cd /clustershare/tools`
 
 Pull GATK from the Broad Institute's github repo and unzip to the tools directory:
 1. `wget https://github.com/broadinstitute/gatk/releases/download/4.0.8.1/gatk-4.0.8.1.zip`
