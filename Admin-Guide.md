@@ -263,20 +263,18 @@ https://raw.githubusercontent.com/broadinstitute/cromwell/29_hotfix/core/src/mai
        default = "Local"
        ```
     1. Copy the HTCondor section from 
-   https://github.com/broadinstitute/cromwell/blob/29_hotfix/cromwell.examples.conf#L375-L433 and insert it into the reference.conf between line 221 and 222. 
-
-   After pasting, the conf file should look like:
+   https://github.com/broadinstitute/cromwell/blob/29_hotfix/cromwell.examples.conf#L375-L433 and insert it into the reference.conf between line 221 and 222. After pasting, the conf file should look like:
        ```scala
        backend{
        default = "HtCondor"
-       providers {
-          HtCondor {
-	   …
+          providers {
+              HtCondor {
+              ...
+              }
+              Local {
+              ...
+              }
           }
-          Local {
-	   …
-	  }
-       }
        ```
     1. Proceed to step 9.
 1. SLURM Job Scheduler Backend Support - Edit the configuration file from step 5 in the following places: 
