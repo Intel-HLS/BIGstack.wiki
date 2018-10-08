@@ -147,9 +147,7 @@ continue to step 2.
 1. Return to step 1 and retry the smoke test.
  
 #### Job Scheduler
-**HTCondor or SLURM**
-
-BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
+**HTCondor or SLURM**:  BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
 
 ##### HTCondor
 In cluster mode, install HTCondor so that it treats the application node as the central manager and each of the compute nodes is treated as executor nodes.
