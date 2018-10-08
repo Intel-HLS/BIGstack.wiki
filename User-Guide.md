@@ -41,8 +41,7 @@ To submit, monitor, and receive output from these workflows, follow these steps:
     1. `cd 20k_Tutorial`
 
 1. **Download genomic datasets** \
-   In `step02_Download_Single_Sample_20k_Data.sh` modify the `DATA_PATH` variable based on your shared file system path. Run the script to download all the files you need to run the workflow on the shared file system. \
-   If another user has already followed this tutorial, this data may already be present on the shared file system, and you can proceed to step 3. \
+   In `step02_Download_Single_Sample_20k_Data.sh` modify the `DATA_PATH` variable based on your shared file system path. Run the script to download all the files you need to run the workflow on the shared file system.  If another user has already followed this tutorial, this data may already be present on the shared file system, and you can proceed to step 3. 
 
 1. **Run the 20k Single Sample workflow** \
    You can submit the workflow to the Cromwell workflow engine using this script: `step03_Cromwell_Run_20k_Single_Sample_Workflow.sh`. 
