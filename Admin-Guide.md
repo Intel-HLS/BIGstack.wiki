@@ -359,15 +359,13 @@ Once you have installed all the components necessary for your BIGstack configura
     1. Try typing in the curl command (as opposed to copy/paste)
     1. Unset proxies and re-submit.  Proxies can interfere with cromwell.
     1. Use these commands to troubleshoot cromwell and condor:
-        * _List all running condor jobs:_  `condor_q --all`
-        * _List all running cromwell workflows:_  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
-        * _Check that no cromwell workflows are running:_  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
-        * _Abort a specific workflow:_  `curl -vXPOST localhost:8000/api/workflows/v1/90644e9e-c682-48de-ad3f-9acb293b5eaa/abort`
+        * List all running condor jobs:  `condor_q --all`
+        * List all running cromwell workflows:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * Check that no cromwell workflows are running:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * Abort a specific workflow:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
     1. Additional troubleshooting support can be found in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/tutorials/HPCIntro/) maintained by the Broad Institute
-
-        
-
-If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
+      
+When the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
 If not using an FPGA, proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK).  Installing GATK is the final step in the Admin Guide.
 
