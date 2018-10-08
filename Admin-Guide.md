@@ -356,14 +356,14 @@ Once you have installed all the components necessary for your BIGstack configura
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
 1. **If the submission throws an error, or if the status returns "Failed:"**
-    1. Try typing in the curl command (as opposed to copy/paste)
-    1. Unset proxies and re-submit.  Proxies can interfere with cromwell.
+    1. Try manually typing in the curl command (as opposed to copy/paste)
+    1. Unset proxies and re-submit.  Proxies can interfere with Cromwell.
     1. Use these commands to troubleshoot cromwell and condor:
-        * List all running condor jobs:  `condor_q --all`
-        * List all running cromwell workflows:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
-        * Check that no cromwell workflows are running:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * List all running HTCondor jobs:  `condor_q --all`
+        * List all running Cromwell workflows:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+        * Check that no Cromwell workflows are running:  `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
         * Abort a specific workflow:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
-    1. Additional troubleshooting support can be found in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/tutorials/HPCIntro/) maintained by the Broad Institute
+    1. Additional troubleshooting support can be found in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/tutorials/HPCIntro/) maintained by the Broad Institute.
       
 When the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
