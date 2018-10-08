@@ -1,4 +1,6 @@
-The Broad Institute provides a few options for installing GATK, including (1) a Docker image with the latest tools, (2) a gradle build and (3) downloading a zip file.  The instructions below are for the third option.  Detailed instructions for all three options can be found on the Broad Institute's [Quick Start](https://software.broadinstitute.org/gatk/documentation/quickstart.php) page.
+The Broad Institute provides a few options for installing GATK, including (1) a Docker image with the latest tools, (2) a gradle build and (3) downloading a zip file.  The instructions below are for the third option.  
+
+Detailed instructions for all three options can be found on the Broad Institute's [Quick Start](https://software.broadinstitute.org/gatk/documentation/quickstart.php) page.
 
 Create a tools folder within the shared file system:
 1. `mkdir /clustershare/tools`
