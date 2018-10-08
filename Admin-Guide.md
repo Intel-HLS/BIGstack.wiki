@@ -350,11 +350,21 @@ Once you have installed all the components necessary for your BIGstack configura
        "helloWorld.hello.name": "World"
     }
     ```
-1. Run these commands to submit and monitor with Cromwell.  _Note:  Proxies can interfere with Cromwell; if the following command throws a "connection refused" error, unset proxies and re-submit_
+1. Run these commands to submit and monitor with Cromwell.  
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1 –F wdlSource=@/path/to/HelloWorld.wdl –F workflowInputs=@/path/to/HelloWorld.json` \
     This submits the workflow. 
     1. `curl -v http://127.0.0.1:8000/api/workflows/v1/{WFID}/status` \
     Use the WFID provided by the response above to check the status of the workflow. 
+1. **If the submission throws an error, or if the status returns "Failed:"**
+    1. Try typing in the curl command (as opposed to copy/paste)
+    1. Unset proxies and re-submit.  Proxies can interfere with cromwell.
+    1. Use these commands to troubleshoot cromwell and condor:
+        * _List all running condor jobs:_
+        * _List all cromwell workflows:_
+        * _Check that no cromwell workflows are running:_  curl -vXGET localhost:8000/api/workflows/v1/query?status=Running
+        * _Abort a specific workflow:_  curl -vXPOST localhost:8000/api/workflows/v1/90644e9e-c682-48de-ad3f-9acb293b5eaa/abort
+
+        
 
 If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
