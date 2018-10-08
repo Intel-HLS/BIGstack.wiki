@@ -347,6 +347,6 @@ Once you have installed all the components necessary for your BIGstack configura
 
 If the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
-If not using an FPGA, proceed to the [20K-Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test).  The 20K-Sample Test is the final step in the Admin Guide, and ensures WDLs can successfully pull from datasets on the shared folder and execute a workflow on that data.
+If not using an FPGA, proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/20K-Sample-Test).  Installing GATK is the final step in the Admin Guide.
 
-#### NEXT: [20K Sample Test](https://github.com/Intel-HLS/BIGstack/wiki/20K-sample-test)
+#### NEXT: [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK)
