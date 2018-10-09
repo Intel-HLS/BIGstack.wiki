@@ -77,7 +77,11 @@ Docker containers may occasionally exit without producing an RC output file that
  
 Users may occasionally report that the Cromwell API is unresponsive. This is a known issue and is typically observed when many jobs have been submitted to Cromwell simultaneously. If Cromwell does not become responsive after 10 minutes, restart Cromwell using the command here: [https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#cromwell](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Deployment#cromwell)
  
-# Reporting an Issue
+## Reporting an Issue
+
+Cromwell and GATK are open source tools developed and published by the Broad Institute.  Both have strong community forums and support:
+Cromwell:  []
+GATK:  [https://gatkforums.broadinstitute.org/gatk]
  
 Before reporting an issue, be sure to check the troubleshooting sections above to see if your issue is described there.
 If it is not, contact Intel at [bigstack@intel.com](mailto:bigstack@intel.com).
