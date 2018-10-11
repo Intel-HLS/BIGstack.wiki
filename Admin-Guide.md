@@ -160,21 +160,23 @@ To install HTCondor, run these commands:
 1. `systemctl enable condor`
 
 To configure HTCondor in cluster mode, follow these steps:
-1. Download the HTCondor configuration file at https://github.com/Intel-HLS/BIGstack/blob/master/config_files/HTCondor/condor_config.app-node and copy it to `/etc/condor/condor_config` on the application node.
-1. Edit these two lines of the configuration file from step 1 to refer to your installation (for more
+1. Download the HTCondor **application node** configuration file at https://github.com/Intel-HLS/BIGstack/blob/master/config_files/HTCondor/condor_config.app-node and copy it to `/etc/condor/condor_config` on the application node.
+
+    1. Edit these two lines of the configuration file from step 1 to refer to your installation (for more
 information, see the comments above each line):
-    ```
-    UID_DOMAIN = <domain>
-    DedicatedScheduler=”DedicatedScheduler@<appnode_id_address>
-    ```
-1. Download the HTCondor configuration file at https://github.com/Intel-HLS/BIGstack/blob/master/config_files/HTCondor/condor_config.comp-node.
-1. Edit these three lines of the configuration file from step 3 to refer to your installation (for more information, see the comments above each line):
-    ```
-    CONDOR_HOST = <APPNODE-IP-ADDR>
-    UID_DOMAIN = <YOUR-DOMAIN>
-    DedicatedScheduler="DedicatedScheduler@<APPNODE-IP-ADDR>"
-    ```
-1. Copy this edited configuration file from step 3 to `/etc/condor/condor_config` of all the compute nodes.
+       ```
+       UID_DOMAIN = <domain>
+       DedicatedScheduler=”DedicatedScheduler@<appnode_id_address>
+       ```
+1. Download the HTCondor **compute nodes** configuration file at https://github.com/Intel-HLS/BIGstack/blob/master/config_files/HTCondor/condor_config.comp-node.
+
+    1. Edit these three lines of the configuration file from step 2 to refer to your installation (for more information, see the comments above each line):
+       ```
+       CONDOR_HOST = <APPNODE-IP-ADDR>
+       UID_DOMAIN = <YOUR-DOMAIN>
+       DedicatedScheduler="DedicatedScheduler@<APPNODE-IP-ADDR>"
+       ```
+1. Copy this edited **compute nodes** configuration file from step 2 to `/etc/condor/condor_config` of all the compute nodes.
 1. Run this command: `systemctl restart condor`
 
 **Smoke Test:**
