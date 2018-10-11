@@ -159,7 +159,7 @@ To install HTCondor, run these commands:
 1. `systemctl start condor`
 1. `systemctl enable condor`
 
-To configure HTCondor in cluster mode, follow these steps:
+To configure HTCondor, follow these steps:
 1. Download the HTCondor **application node** configuration file at https://github.com/Intel-HLS/BIGstack/blob/master/config_files/HTCondor/condor_config.app-node and copy it to `/etc/condor/condor_config` on the application node.
 
     1. Edit these two lines of the configuration file from step 1 to refer to your installation (for more
