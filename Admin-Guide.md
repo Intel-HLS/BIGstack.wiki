@@ -278,6 +278,10 @@ https://raw.githubusercontent.com/broadinstitute/cromwell/29_hotfix/core/src/mai
               }
           }
        ```
+    1. Update L315 to point to the shared file system:  
+       ```scala
+         root = "/cluster_share/cromwell-executions"
+       ```
     1. Proceed to step 9.
 1. SLURM Job Scheduler Backend Support - Edit the configuration file from step 5 in the following places: 
     1. In line 220, substitute `SLURM` for `Local`:
