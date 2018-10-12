@@ -14,6 +14,8 @@ _More helpful commands available in the [Cromwell Documentation](https://cromwel
 ### Condor:
 _More helpful commands available in the [Condor Documentation](https://research.cs.wisc.edu/htcondor/manual/v7.8/2_6Managing_Job.html)_
 
+_Likewise, helpful **Slurm commands** can be found [here](https://slurm.schedmd.com/pdfs/summary.pdf)_
+
 1. Check that condor is running:  `condor_status`
 1. List all running HTCondor jobs and their JOB_IDs:  `condor_q`
     1. `-all` : List all jobs
