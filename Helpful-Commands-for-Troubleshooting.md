@@ -3,12 +3,13 @@ Use these commands to troubleshoot Cromwell and HTCondor:
 ### Cromwell:
 _More helpful commands available in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/api/RESTAPI/#get-workflow-and-call-level-metadata-for-a-specified-workflow)_
 
-1. Check the cromwell log file: `cat /var/cromwell/cromwell.log`
-1. List all running Cromwell workflows: `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
-1. Look at log file for a specific workflow:  `cat ./cromwell-execution-logs/{WFID}.log`
-1. Abort a specific workflow: `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
-1. Re-start cromwell:  
 1. Check that Cromwell is running: `ps aux | grep jar`
+1. List all running Cromwell workflows: `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
+1. Check the cromwell log file: `cat /var/cromwell/cromwell.log`
+1. Look at log file for a specific workflow:  `cat /cluster_share/cromwell-execution-logs/{WFID}.log`
+1. Abort a specific workflow: `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
+1. Re-start cromwell:  `nohup java -jar -Dconfig.file=/var/cromwell/reference.conf /var/cromwell/cromwell-29.jar server 2>&1 >> /var/cromwell/cromwell.log &`
+
 
 ### Condor:
 _More helpful commands available in the [Condor Documentation](https://research.cs.wisc.edu/htcondor/manual/v7.8/2_6Managing_Job.html)_
