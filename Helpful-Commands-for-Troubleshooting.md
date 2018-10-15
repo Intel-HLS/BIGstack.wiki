@@ -5,9 +5,11 @@ _More helpful commands available in the [Cromwell Documentation](https://cromwel
 
 1. Check that Cromwell is running: `ps aux | grep jar`
 1. List all running Cromwell workflows: `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
-1. Check the cromwell log file: `cat /var/cromwell/cromwell.log`
 1. Look at log file for a specific workflow:  `cat /cluster_share/cromwell-execution-logs/{WFID}.log`
+1. Check the status of a specific workflow:  `cat /cluster_share/cromwell-execution-logs/{WFID}/status`
+1. Check the metadata for a specific workflow:  `cat /cluster_share/cromwell-execution-logs/{WFID}/metadata`
 1. Abort a specific workflow: `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
+1. Check the cromwell log file: `cat /var/cromwell/cromwell.log`
 1. Re-start cromwell:  `nohup java -jar -Dconfig.file=/var/cromwell/reference.conf /var/cromwell/cromwell-29.jar server 2>&1 >> /var/cromwell/cromwell.log &`
 
 
