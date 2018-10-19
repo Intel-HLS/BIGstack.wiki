@@ -12,19 +12,15 @@ Estimated Time for This Tutorial:
 
 * **Level 1: 20k Single Sample Workflow (Recommended)**
   * Data Download time: 3-12 hours (this only needs to be done once per environment)
-  * Active time: 15 minutes
   * Workflow Runtime / Output Evaluation: 30 minutes
 * **Level 2: Exome Single Sample Workflow**
   * Data Download time: 3-12 hours (this only needs to be done once per environment)
-  * Active time: 15 minutes
   * Workflow Runtime / Output Evaluation: 1 hours +/- 1 hour on BIGstack in cluster mode, depending on cluster load
 * **Level 2: WGS Single Sample Workflow**
   * Data Download time: 3-12 hours (this only needs to be done once per environment)
-  * Active time: 15 minutes
   * Workflow Runtime / Output Evaluation: 11 hours +/- 2 hours on BIGstack in cluster mode, depending on cluster load
 * **Level 3: Exome Joint Discovery Workflow**
   * Data Download time: 3-12 hours (this only needs to be done once per environment)
-  * Active time: 15 minutes
   * Workflow Runtime / Output Evaluation: 30 minutes
 
 * **Level 1:** Simple scripts are available for running this workflow from start to finish, and data is downloaded automatically as part of those scripts.
