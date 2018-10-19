@@ -7,6 +7,7 @@ _More helpful commands available in the [Cromwell Documentation](https://cromwel
 1. List all running Cromwell workflows: `curl -vXGET localhost:8000/api/workflows/v1/query?status=Running`
 1. Check the status of a specific workflow:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/status`
 1. Check the metadata for a specific workflow:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/metadata`
+    1. Install json_pp (json pretty print) to view a human-readable output:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/metadata | json_pp`
 1. Abort a specific workflow: `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
 1. Look at log file for a specific workflow:  `cat /cluster_share/cromwell-execution-logs/{WFID}.log`
 1. Check the cromwell log file: `cat /var/cromwell/cromwell.log`
