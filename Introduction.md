@@ -1,7 +1,8 @@
 Broad-Intel Genomics Stack (BIGstack) is an end-to-end, optimized solution on Intel® hardware for analyzing genomic data. It provides an efficient way to run pre-packaged, optimized workflows, including the GATK Best Practices workflow from the Broad Institute of MIT and Harvard. 
 
 <p align="center">
-  <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/Layer-Cake.png">
+    <strong><em>Figure 1 BIGstack Overview</em></strong><br />
+    <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/Layer-Cake.png">
 </p>
 
 BIGstack consists of ****(1)** a high performance computing (HPC) reference design** for running secondary analysis workflows and ****(2)** instructions on how to install** and run Broad Best Practices Workflows on an existing HPC cluster.
