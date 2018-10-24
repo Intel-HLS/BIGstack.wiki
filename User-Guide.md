@@ -1,12 +1,6 @@
 To run your first WDL workflow, we recommend starting with one of the Intel-Optimized Broad Best Practice workflows. Step-by-step instructions for running these workflows are listed below, followed by an expanded section that details how to run custom workflows on Broad-Intel Genomics Stack (BIGstack). Please contact your Intel representative for access to all the WDLs and the necessary configurations in the tutorial below.
  
 ## Tutorial
-Pre-requisites:
-* **Local mode:**
-  * All local mode requirements in the BIGstack Administrator’s Guide
-  * At least 50Gb available disk space
-* **Cluster mode**
-  * All pre-requisites have already been completed by your local administrator
  
 Estimated Time for This Tutorial:
 
