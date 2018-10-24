@@ -1,4 +1,4 @@
-To run your first WDL workflow, we recommend starting with the 20K Sample Test below.  Once that runs successfully, move on to running the Intel-Optimized Broad Best Practice workflows (instructions and WDL links below).  
+To run your first WDL workflow, we recommend starting with the 20K Sample Test below.  Once that runs successfully, move on to running the Intel-Optimized Broad Best Practice workflows (instructions and WDL links below).  Finally, instructions for creating custom WDLs are also provided in this Guide.
  
 ## Tutorial
  
