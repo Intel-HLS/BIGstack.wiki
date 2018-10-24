@@ -155,7 +155,7 @@ Figure 3 provides a Quick Reference Guide for which applications and which files
 
 Please refer back to Figure 3 as need be throughout the rest of the Admin Guide.
 
-##### HTCondor
+##### Install HTCondor
 In cluster mode, install HTCondor so that it treats the application node as the central manager and each of the compute nodes is treated as executor nodes.
 
 To install HTCondor, run these commands:
@@ -207,7 +207,7 @@ If HTCondor is running correctly, it returns the number of machines available.
 1. Submit a job to HTCondor by running this command: `condor_submit print_date.submit`
 1. Verify that the job shows up in `condor_q` or `condor_history` and that the output file date.log exists in the current directory.
  
-##### SLURM
+##### Install SLURM
 For BIGstack cluster mode, we followed the blog post at https://bitsanddragons.wordpress.com/2016/08/22/slurm-on-centos-7/ to set up SLURM. To configure SLURM, we modified `slurm.conf` and `slurmdbd.conf` to match the requirements of BIGstack setup. The `slurmdbd.conf` file is optional, and is used for archiving records with MySQL.
 
 These two sample configuration files are available at https://github.com/Intel-HLS/BIGstack/tree/master/config_files/SLURM. Place these files in the appropriate locations in your cluster.
