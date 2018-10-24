@@ -8,14 +8,7 @@
 
 ## Overview
 
-All software components in this install are available open source.  Intel has installed and benchmarked the specific software versions listed in Table 1 below.  
-
-This guide walks through minimum required hardware, install of pre-requisites, and installing GATK.  The User Guide contains a 20Kb Sample Test and instructions on running Broad Best Practices WDLs.
-
-<p align="center">
-    <strong><em>BIGstack Software Architecture</em></strong><br />
-    <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/SW-Arch-Diagram.png">
-</p>
+All software components in this install are available open source.  Intel has installed and benchmarked the specific software versions listed in Table 1 below.  This guide walks through minimum required hardware, install of pre-requisites, and installing GATK.  See Figure 2 below for an overview of the Software Architecture.  
 
 ## Minimum System Requirements
 
@@ -30,17 +23,14 @@ This guide walks through minimum required hardware, install of pre-requisites, a
 
 ## Infrastructure Setup
 
-* [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
-* [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
-   * [Create Cromwell User](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#create-cromwell-user)
-   * [Designate Shared Directory](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#designate-shared-directory)
-   * [Git](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#git)
-   * [Java](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#java)
-   * [sbt](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#sbt)
-   * [MySQL](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#mysql)
-   * [Docker](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#docker)
-   * [Job Scheduler](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#job-scheduler)
-   * [Cromwell](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#cromwell)
+An overview of the BIGstack Software Architecture is provided in Figure 2.  Once all the pre-requisites and tools are installed, users use Cromwell to submit Workflow Description Language (WDL) jobs to the job scheduler via the command line.  
+
+As part of BIGstack, Intel has created WDLs for running Broad Best Practices workflows on High Performance Computing (HPC) clusters.  Links to these WDLs, and instructions for running them on BIGstack, are provided in the User Guide.  For a detailed description of WDLs and Cromwell, please see the Broad Institute documentation [here](https://software.broadinstitute.org/wdl/documentation/).
+
+<p align="center">
+    <strong><em>Figure 2:  BIGstack Software Architecture</em></strong><br />
+    <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/SW-Arch-Diagram.png">
+</p>
 
 ### List of Pre-Requisites
 The pre-requisites listed below are used in the different cluster modes. Please see the instructions in the following sections for the mode you want to set up.
@@ -152,7 +142,18 @@ continue to step 2.
 1. Return to step 1 and retry the smoke test.
  
 #### Job Scheduler
-**HTCondor or SLURM**:  BIGstack currently supports two job schedulers - HTCondor and SLURM. If you intend on using SLURM, we only provide minimal support with respect to configuring SLURM for Cromwell.
+**HTCondor or SLURM**:  BIGstack currently supports two job schedulers - HTCondor and SLURM.  While there are install and configuration instructions for both below, the troubleshooting guide and helpful commands sections only cater to HTCondor.
+
+Thus far in the install process, most applications (with the exception of Docker) have been installed on the Application Node.  The job scheduler and accompanying configuration files will need to be installed on both the Application node and each of the Compute Nodes.  
+
+Figure 3 provides a Quick Reference Guide for which applications and which files need to be installed where on the cluster.  
+
+<p align="center">
+    <strong><em>Figure 3:  Directory Quick Reference Guide</em></strong><br />
+    <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/Directory-Quick-Reference.png">
+</p>
+
+Please refer back to Figure 3 as need be throughout the rest of the Admin Guide.
 
 ##### HTCondor
 In cluster mode, install HTCondor so that it treats the application node as the central manager and each of the compute nodes is treated as executor nodes.
