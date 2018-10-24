@@ -12,6 +12,11 @@ All software components in this install are available open source.  Intel has in
 
 This guide walks through minimum required hardware, install of pre-requisites, and installing GATK.  The User Guide contains a 20Kb Sample Test and instructions on running Broad Best Practices WDLs.
 
+<p align="center">
+    <strong><em>BIGstack Software Architecture</em></strong><br />
+    <img src="https://github.com/Intel-HLS/BIGstack/blob/master/images/SW-Arch-Diagram.png">
+</p>
+
 ## Minimum System Requirements
 
 |                            | Requirement                                                                                                          | Note                                                                                            |
