@@ -1,4 +1,4 @@
-To run your first WDL workflow, we recommend starting with one of the Intel-Optimized Broad Best Practice workflows. Step-by-step instructions for running these workflows are listed below, followed by an expanded section that details how to run custom workflows on Broad-Intel Genomics Stack (BIGstack). 
+To run your first WDL workflow, we recommend starting with the 20K Sample Test below.  Once that runs successfully, move on to running the Intel-Optimized Broad Best Practice workflows (instructions and WDL links below).  
  
 ## Tutorial
  
