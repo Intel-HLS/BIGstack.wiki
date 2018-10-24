@@ -57,7 +57,7 @@ The above tutorial was enabled with GATK4 Germline Single Sample Variant Calling
  
 ## GATK4 Single Sample Workflow with WES or WGS datasets
  
-Due to high compute and space requirements for this workflow (16+ cores, > 750 Gb available disk space), we only endorse running this workflow in cluster mode. This workflow is identical to the 20k Single Sample workflow in the previous section, but uses real exome data instead of test data.
+This workflow is identical to the 20k Single Sample workflow in the previous section, but uses real exome data instead of test data.
  
 The workflow and the JSON configurations are available at <https://github.com/gatk-workflows/intel-gatk4-germline-snps-indels> repository. The `README` file contains instructions on what changes to make to the WDL and JSON files, along with instructions on how to download and set up the tools needed for this workflow. 
  
@@ -65,8 +65,6 @@ There are multiple WDL/JSON files: each configured for a specific case of runnin
 
 ## GATK4 Somatic Workflow with WGS datasets
  
-Similar to the prior workflow, due to high compute and space requirements for this workflow (16+ cores, > 2TB available disk space), we only endorse running this workflow in cluster mode. 
-
 The workflow and the JSON configurations are available at <https://github.com/gatk-workflows/intel-gatk4-somatic-with-preprocessing> repository. The `README` file contains instructions on what changes to make to the WDL and JSON files, along with instructions on how to download the datasets and set up the tools needed for this workflow. 
  
 ## Joint Discovery Workflow
@@ -75,7 +73,7 @@ This workflow requires at least 3 samples of WGS or 30 samples of WES to be proc
  
 ## Creating Custom Workflows with docker images
  
-Due to scalability issues observed with Docker when running with BIGstack for cluster scaling, we recommend non-docker workflows. However, you can also run your own workflows that use other Docker images as well. If this is your first time using an existing Docker image, we recommend following Broad's tutorial for creating a new Docker image using an existing Docker image as a base image. Because developing these workflows is frequently an iterative process, we recommend starting with local mode or developer mode, and testing your workflow / Docker images locally first. Once you have tested your workflow locally and verified that it is working as expected, you are ready to push your new Docker image to Docker Hub (this step is referenced in the Broad's tutorial). When you want to run your workflow on the BIGstack cluster in cluster mode, make sure that the Docker image name referenced in your WDL task's runtime block matches the string that was pushed to Docker Hub. For example, if you had previously pushed my-docker-image to Docker Hub with the command: docker push `bigstack_user/my_docker_image:latest`
+Due to scalability issues observed with Docker when running with BIGstack for cluster scaling, we recommend non-docker workflows. However, you can also run your own workflows that use other Docker images as well. If this is your first time using an existing Docker image, we recommend following Broad's tutorial for creating a new Docker image using an existing Docker image as a base image. Once you have tested your workflow locally and verified that it is working as expected, you are ready to push your new Docker image to Docker Hub (this step is referenced in the Broad's tutorial). When you want to run your workflow on the BIGstack cluster, make sure that the Docker image name referenced in your WDL task's runtime block matches the string that was pushed to Docker Hub. For example, if you had previously pushed my-docker-image to Docker Hub with the command: docker push `bigstack_user/my_docker_image:latest`
  
 Then your WDL should use the fully qualified image name (including username), so that it is pulled automatically when your workflow is run:
  
