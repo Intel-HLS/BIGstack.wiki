@@ -61,7 +61,7 @@ This workflow is identical to the 20k Single Sample workflow in the previous sec
  
 The workflow and the JSON configurations are available at <https://github.com/gatk-workflows/intel-gatk4-germline-snps-indels> repository. The `README` file contains instructions on what changes to make to the WDL and JSON files, along with instructions on how to download and set up the tools needed for this workflow. 
  
-There are multiple WDL/JSON files: each configured for a specific case of running WGS/WES - Latency/Throughput. To obtain access to the WES/WGS data to run these workflows, please contact your Intel or Broad representative.
+There are multiple WDL/JSON files, each configured for a specific case of running WGS or WES datasets for either optimal latency or throughput. WGS datasets can be downloaded from the web, with links provided in the repo readme.  To obtain access to the WES datasets, please contact your Intel or Broad representative.
 
 ## GATK4 Somatic Workflow with WGS datasets
  
