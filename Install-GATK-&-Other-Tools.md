@@ -1,5 +1,3 @@
-## Installing Tools
-
 To run the genomic workflows provided the Broad Institute and Intel, users will need to install the tools utilized within these workflows.  Tools should be downloaded to the shared file system, eg in `/cluster_share/tools`.
 
 _**Install instructions**_ for these tools can be found here:  **[How to install all required software packages](https://gatkforums.broadinstitute.org/gatk/discussion/2899/howto-install-all-software-packages-required-to-follow-the-gatk-best-practices)**
