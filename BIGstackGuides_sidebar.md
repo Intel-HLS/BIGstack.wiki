@@ -8,7 +8,7 @@
       1. [List of Pre-Requisites](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#list-of-pre-requisites)
       1. [Install and Configuration](https://github.com/Intel-HLS/BIGstack/wiki/Admin-Guide#install-and-configuration)
       1. [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA)
-   1. [Install GATK & Other Tools](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK)
+   1. [Install GATK & Other Tools](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools)
 1. [**User Guide**](https://github.com/Intel-HLS/BIGstack/wiki/User-Guide)
 1. [**Tips and Troubleshooting**](https://github.com/Intel-HLS/BIGstack/wiki/Tips-and-Troubleshooting)
    1. [Helpful Commands](https://github.com/Intel-HLS/BIGstack/wiki/Helpful-Commands-for-Troubleshooting)
