@@ -379,6 +379,6 @@ Once you have installed all the components necessary for your BIGstack configura
       
 When the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
 
-If not using an FPGA, proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK).  Installing GATK is the final step in the Admin Guide.
+If not using an FPGA, proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools).  Installing GATK is the final step in the Admin Guide.
 
-#### NEXT: [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK)
+#### NEXT: [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools)
