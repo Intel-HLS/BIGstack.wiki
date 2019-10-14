@@ -376,8 +376,6 @@ Once you have installed all the components necessary for your BIGstack configura
         * Abort a specific workflow:  `curl -vXPOST localhost:8000/api/workflows/v1/{WFID}/abort`
     1. Additional troubleshooting support can be found in the [Cromwell Documentation](https://cromwell.readthedocs.io/en/develop/tutorials/HPCIntro/) maintained by the Broad Institute.
       
-When the above workflow succeeds, all the necessary pre-requisites are installed correctly.  If setting up and using FPGA with BIGstack, continue to [FPGA Install (Optional)](https://github.com/Intel-HLS/BIGstack/wiki/BIGstack-Accelerated-Setup-with-FPGA).  
-
-If not using an FPGA, proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools).  Installing GATK is the final step in the Admin Guide.
+When the above workflow succeeds, all the necessary pre-requisites are installed correctly.  Please proceed to [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools).  Installing GATK is the final step in the Admin Guide.
 
 #### NEXT: [Install GATK](https://github.com/Intel-HLS/BIGstack/wiki/Install-GATK-&-Other-Tools)
